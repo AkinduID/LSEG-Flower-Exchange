@@ -24,7 +24,7 @@ std::vector<InputOrder> FileHandler::readOrdersFromFile(const std::string& fileP
 		}
 		if (row.size() >= 5) {
 			InputOrder inputOrder;
-			inputOrder.clientOrderId = row[0];
+			inputOrder.client_order_id = row[0];
 			inputOrder.instrument = row[1];
 			inputOrder.side = std::stoi(row[2]);
 			inputOrder.quantity = std::stoi(row[3]);
@@ -44,8 +44,8 @@ void FileHandler::writeReportsToFile(const std::string& filePath,
 	"Order ID,Client Order ID,Instrument,Side,Exec Status,Quantity,Price,Reason,Transaction Time\n";
 	
 	for (const auto& r : reports) {
-		file << r.orderId << ","
-			 << r.clientOrderId << ","
+		file << r.order_id << ","
+			 << r.client_order_id << ","
 			 << r.instrument << ","
 			 << r.side  << ","
 			 << Utils::getStatusText((r.status)) << ","

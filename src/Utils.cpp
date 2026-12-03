@@ -66,7 +66,7 @@ Order convertInputOrderToOrder(const InputOrder& input, std::string orderId) {
     OrderSide side = static_cast<OrderSide>(0);
     if (input.side == 1) side = OrderSide::Buy;
     else if (input.side == 2) side = OrderSide::Sell;
-    return Order(std::move(orderId), input.clientOrderId, input.instrument,
+    return Order(std::move(orderId), input.client_order_id, input.instrument,
         side, input.price, input.quantity);
 }
 

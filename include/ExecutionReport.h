@@ -12,8 +12,8 @@
  */
 class ExecutionReport {
 public:
-    std::string orderId;           ///< System-generated order ID
-    std::string clientOrderId;     ///< Client-supplied order ID
+    std::string order_id;          ///< System-generated order ID
+    std::string client_order_id;   ///< Client-supplied order ID
     std::string instrument;        ///< Instrument/flower type
     int side;                ///< Order side (Buy/Sell)
     double price;                  ///< Execution price

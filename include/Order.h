@@ -21,15 +21,15 @@ enum class OrderStatus {
  * @brief Structure to track input orders.
  */
 struct InputOrder {
-    std::string clientOrderId;
+    std::string client_order_id;
     std::string instrument;
     int side; // raw side value from CSV
     int quantity;
     double price;
 
     InputOrder() = default;
-        InputOrder(const std::string& clientOrderId_, const std::string& instrument_, int side_, 
-            double price_, int quantity_) : clientOrderId(clientOrderId_), instrument(instrument_), 
+        InputOrder(const std::string& clientOrderId_, const std::string& instrument_, int side_,
+            double price_, int quantity_) : client_order_id(clientOrderId_), instrument(instrument_),
             side(side_), quantity(quantity_), price(price_) {}
 };
 
@@ -38,6 +38,14 @@ struct InputOrder {
  * @brief Represents a single order in the exchange.
  */
 class Order {
+private:
+    std::string order_id_;            // System-generated order ID
+    std::string client_order_id_;     // Client-supplied order ID
+    std::string instrument_;          // Instrument/flower type
+    OrderSide side_ = OrderSide::Buy; // Order side (Buy/Sell)
+    double price_ = 0.0;              // Order price
+    int remaining_ = 0;               // Remaining quantity
+
 public:
     /**
      * @brief Default constructor.
@@ -60,19 +68,11 @@ public:
     void fill(int quantity);
 
     // Read-only access: these never change after construction (except remaining()).
-    const std::string& orderId() const { return orderId_; }
-    const std::string& clientOrderId() const { return clientOrderId_; }
+    const std::string& orderId() const { return order_id_; }
+    const std::string& clientOrderId() const { return client_order_id_; }
     const std::string& instrument() const { return instrument_; }
     OrderSide side() const { return side_; }
     double price() const { return price_; }
     int remaining() const { return remaining_; }
     bool isFilled() const { return remaining_ == 0; }
-
-private:
-    std::string orderId_;           ///< System-generated order ID
-    std::string clientOrderId_;     ///< Client-supplied order ID
-    std::string instrument_;        ///< Instrument/flower type
-    OrderSide side_ = OrderSide::Buy; ///< Order side (Buy/Sell)
-    double price_ = 0.0;              ///< Order price
-    int remaining_ = 0;               ///< Remaining quantity
 };

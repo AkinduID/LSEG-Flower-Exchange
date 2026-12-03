@@ -7,11 +7,10 @@ TEST(ExecutionReportTest, DefaultConstructor) {
 }
 
 TEST(ExecutionReportTest, CreateNewReport) {
-    Order order("cl1", "Rose", OrderSide::Buy, 10.5, 100);
-    order.orderId = "ord1";
+    Order order("ord1", "cl1", "Rose", OrderSide::Buy, 10.5, 100);
     auto report = ExecutionReport::createNewReport(order, "Rose");
-    EXPECT_EQ(report.orderId, "ord1");
-    EXPECT_EQ(report.clientOrderId, "cl1");
+    EXPECT_EQ(report.order_id, "ord1");
+    EXPECT_EQ(report.client_order_id, "cl1");
     EXPECT_EQ(report.instrument, "Rose");
     EXPECT_EQ(report.side, static_cast<int>(OrderSide::Buy));
     EXPECT_EQ(report.price, 10.5);
@@ -20,10 +19,9 @@ TEST(ExecutionReportTest, CreateNewReport) {
 }
 
 TEST(ExecutionReportTest, CreateRejectReport) {
-    Order order("cl1", "Rose", OrderSide::Buy, 10.5, 100);
-    order.orderId = "ord1";
+    Order order("ord1", "cl1", "Rose", OrderSide::Buy, 10.5, 100);
     InputOrder inputOrder;
-    inputOrder.clientOrderId = "cl1";
+    inputOrder.client_order_id = "cl1";
     inputOrder.instrument = "Rose";
     inputOrder.side = 3; // Invalid side for test
     inputOrder.quantity = 100;

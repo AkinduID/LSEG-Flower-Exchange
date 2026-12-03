@@ -13,7 +13,7 @@ using namespace std;
  */
 class ExchangeSystem {
 public:
-    map<string, OrderBook> orderBooks; ///< Map of instrument to order book
+    map<string, OrderBook> order_books; ///< Map of instrument to order book
     vector<ExecutionReport> reports;   ///< All execution reports
 
     /**

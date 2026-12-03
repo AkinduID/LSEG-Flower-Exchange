@@ -34,7 +34,7 @@ int main(int argc, char* argv[]) {
     FileHandler::writeReportsToFile(output_path, exchange.reports);
     chrono::steady_clock::time_point end = chrono::steady_clock::now();
 
-    for (auto it = exchange.orderBooks.begin(); it != exchange.orderBooks.end(); ++it) {
+    for (auto it = exchange.order_books.begin(); it != exchange.order_books.end(); ++it) {
         it->second.printOrderBook(it->first);
     }
 

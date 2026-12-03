@@ -11,8 +11,8 @@
  * @brief Structure to track filled orders.
  */
 struct FilledOrder {
-    std::string orderId;        ///< Order ID
-    std::string clientOrderId;  ///< Client order ID
+    std::string order_id;       ///< Order ID
+    std::string client_order_id; ///< Client order ID
     double price;               ///< Fill price
     int quantity;               ///< Fill quantity
     OrderSide side;             ///< 1 = Buy, 2 = Sell
@@ -24,9 +24,9 @@ struct FilledOrder {
  */
 class OrderBook {
 public:
-    OrderBookSide buySide; ///< Buy side of the book
-    OrderBookSide sellSide; ///< Sell side of the book
-    std::vector<FilledOrder> filledOrders;  ///< Track orders that got filled
+    OrderBookSide buy_side; ///< Buy side of the book
+    OrderBookSide sell_side; ///< Sell side of the book
+    std::vector<FilledOrder> filled_orders;  ///< Track orders that got filled
 
     /**
      * @brief Process an order (match or add to book).
@@ -43,7 +43,7 @@ public:
     /**
      * @brief Clear the filled orders vector.
      */
-    void clearFilledOrders() { filledOrders.clear(); }
+    void clearFilledOrders() { filled_orders.clear(); }
 
 private:
     /**

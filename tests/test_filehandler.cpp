@@ -15,8 +15,8 @@ TEST(FileHandlerTest, ReadOrdersFromFile_EmptyFile) {
 
 TEST(FileHandlerTest, WriteReportsToFile) {
     ExecutionReport r;
-    r.orderId = "ord1";
-    r.clientOrderId = "cl1";
+    r.order_id = "ord1";
+    r.client_order_id = "cl1";
     r.instrument = "Rose";
     r.side = 1;
     r.status = OrderStatus::New;

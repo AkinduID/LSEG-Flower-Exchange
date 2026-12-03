@@ -11,13 +11,13 @@ void Order::fill(int quantity) {
 
 Order::Order(std::string orderId, std::string clientOrderId, std::string instrument,
     OrderSide side, double price, int quantity)
-    : orderId_(std::move(orderId)),
-      clientOrderId_(std::move(clientOrderId)),
+    : order_id_(std::move(orderId)),
+      client_order_id_(std::move(clientOrderId)),
       instrument_(std::move(instrument)),
       side_(side),
       price_(price),
       remaining_(quantity) {}
 
 bool Order::operator==(const Order& other) const {
-    return clientOrderId_ == other.clientOrderId_;
+    return client_order_id_ == other.client_order_id_;
 }

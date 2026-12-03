@@ -22,9 +22,9 @@ void ExchangeSystem::processOrders(const std::vector<InputOrder>& inputOrders) {
             continue;
         }
         int originalQuantity = order.remaining();
-        orderBooks[order.instrument()].clearFilledOrders();
-        orderBooks[order.instrument()].processOrder(order);
-        for (const auto& filled : orderBooks[order.instrument()].filledOrders) {
+        order_books[order.instrument()].clearFilledOrders();
+        order_books[order.instrument()].processOrder(order);
+        for (const auto& filled : order_books[order.instrument()].filled_orders) {
             reports.push_back(ExecutionReport::createFillReport(filled, order.instrument(), filled.side, filled.price, filled.quantity));
             reports.push_back(ExecutionReport::createAggressorReport(order, order.instrument(), filled.price, filled.quantity, order.isFilled() ? OrderStatus::Fill : OrderStatus::Pfill));
         }
