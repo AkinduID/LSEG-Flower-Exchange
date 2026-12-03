@@ -166,25 +166,24 @@ Write execution_rep.csv
 ### Prerequisites
 
 - **C++ Compiler** (e.g., GCC, Clang, or MSVC)
-- **CMake** (version 3.10 or higher recommended)
+- **CMake** (version 3.20 or higher)
 
 ### Build Steps
 
 1. **Clone or download this repository.**
 2. **Open a terminal and navigate to the project root directory.**
-3. **Create a build directory:**
-  ```sh
-  mkdir build
-  cd build
-  ```
-4. **Run CMake to generate build files:**
-  ```sh
-  cmake ..
-  ```
-5. **Build the project:**
-  ```sh
-  cmake --build .
-  ```
+3. **Configure the project:**
+   ```sh
+   cmake -S . -B build
+   ```
+4. **Build the project:**
+   ```sh
+   cmake --build build --parallel 2
+   ```
+5. **Run the tests:**
+   ```sh
+   ctest --test-dir build --output-on-failure
+   ```
 
 ### Running the Program
 
