@@ -5,6 +5,7 @@
 #include <string>
 #include <sstream>
 #include <iomanip>
+#include <utility>
 
 namespace Utils {
 
@@ -34,26 +35,26 @@ std::string generateOrderId() {
 
 bool validateOrder(const Order& o, std::string& reason) {
 
-    if (o.instrument != "Rose" &&
-        o.instrument != "Lavender" &&
-        o.instrument != "Lotus" &&
-        o.instrument != "Tulip" &&
-        o.instrument != "Orchid") {
+    if (o.instrument() != "Rose" &&
+        o.instrument() != "Lavender" &&
+        o.instrument() != "Lotus" &&
+        o.instrument() != "Tulip" &&
+        o.instrument() != "Orchid") {
         reason = "Invalid Instrument";
         return false;
     }
 
-    if (o.side != OrderSide::Buy && o.side != OrderSide::Sell) {
+    if (o.side() != OrderSide::Buy && o.side() != OrderSide::Sell) {
         reason = "Invalid Side";
         return false;
     }
 
-    if (o.quantity < 10 || o.quantity >= 1000 || o.quantity % 10 != 0) {
+    if (o.remaining() < 10 || o.remaining() >= 1000 || o.remaining() % 10 != 0) {
         reason = "Invalid Size";
         return false;
     }
 
-    if (o.price <= 0) {
+    if (o.price() <= 0) {
         reason = "Invalid Price";
         return false;
     }
@@ -62,18 +63,11 @@ bool validateOrder(const Order& o, std::string& reason) {
 }
 
 Order convertInputOrderToOrder(const InputOrder& input, std::string orderId) {
-    Order order;
-    order.orderId = orderId;
-    order.clientOrderId = input.clientOrderId;
-    order.instrument = input.instrument;
-    order.price = input.price;
-    order.quantity = input.quantity;
-    // Validate side
-    if (input.side == 1) order.side = OrderSide::Buy;
-    else if (input.side == 2) order.side = OrderSide::Sell;
-    else order.side = static_cast<OrderSide>(0); // or define Invalid in enum
-    // sequence should be set by ExchangeSystem
-    return order;
+    OrderSide side = static_cast<OrderSide>(0);
+    if (input.side == 1) side = OrderSide::Buy;
+    else if (input.side == 2) side = OrderSide::Sell;
+    return Order(std::move(orderId), input.clientOrderId, input.instrument,
+        side, input.price, input.quantity);
 }
 
 } // namespace Utils

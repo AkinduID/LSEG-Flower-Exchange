@@ -1,9 +1,21 @@
-#ifndef LSEG_FLOWER_EXCHANGE_ORDER_H
-#define LSEG_FLOWER_EXCHANGE_ORDER_H
+#pragma once
 
 #include <string>
 
-using namespace std;
+/** Side of the order book */
+enum class OrderSide {
+    Buy = 1,
+    Sell = 2
+};
+
+/** Status of the order */
+enum class OrderStatus {
+    New = 0,
+    Rejected = 1,
+    Fill = 2,
+    Pfill = 3     // Partially filled
+};
+
 /**
  * @struct InputOrder
  * @brief Structure to track input orders.
@@ -20,25 +32,6 @@ struct InputOrder {
             double price_, int quantity_) : clientOrderId(clientOrderId_), instrument(instrument_), 
             side(side_), quantity(quantity_), price(price_) {}
 };
-/**
- * @enum OrderSide
- * @brief Enum for order side (Buy/Sell)
- */
-enum class OrderSide {
-    Buy = 1, ///< Buy side
-    Sell = 2 ///< Sell side
-};
-
-/**
- * @enum OrderStatus
- * @brief Enum for order status (New, Rejected, Fill, Partial Fill)
- */
-enum class OrderStatus {
-    New = 0,      ///< New order
-    Rejected = 1, ///< Rejected order
-    Fill = 2,     ///< Fully filled
-    Pfill = 3     ///< Partially filled
-};
 
 /**
  * @class Order
@@ -46,14 +39,6 @@ enum class OrderStatus {
  */
 class Order {
 public:
-    std::string orderId;           ///< System-generated order ID
-    std::string clientOrderId;     ///< Client-supplied order ID
-    std::string instrument;        ///< Instrument/flower type
-    OrderSide side = OrderSide::Buy; ///< Order side (Buy/Sell)
-    double price = 0.0;           ///< Order price
-    int quantity = 0;           ///< Order quantity
-    long long sequence = 0;     ///< Time priority (FIFO) - order of arrival
-
     /**
      * @brief Default constructor.
      */
@@ -61,12 +46,33 @@ public:
     /**
      * @brief Parameterized constructor.
      */
-    Order(std::string id, std::string inst, OrderSide s, double p, int q);
+    Order(std::string orderId, std::string clientOrderId, std::string instrument,
+        OrderSide side, double price, int quantity);
 
     /**
      * @brief Equality operator for orders.
      */
     bool operator==(const Order& other) const;
-};
 
-#endif // LSEG_FLOWER_EXCHANGE_ORDER_H
+    /**
+     * @brief Apply an executed quantity to this order.
+     */
+    void fill(int quantity);
+
+    // Read-only access: these never change after construction (except remaining()).
+    const std::string& orderId() const { return orderId_; }
+    const std::string& clientOrderId() const { return clientOrderId_; }
+    const std::string& instrument() const { return instrument_; }
+    OrderSide side() const { return side_; }
+    double price() const { return price_; }
+    int remaining() const { return remaining_; }
+    bool isFilled() const { return remaining_ == 0; }
+
+private:
+    std::string orderId_;           ///< System-generated order ID
+    std::string clientOrderId_;     ///< Client-supplied order ID
+    std::string instrument_;        ///< Instrument/flower type
+    OrderSide side_ = OrderSide::Buy; ///< Order side (Buy/Sell)
+    double price_ = 0.0;              ///< Order price
+    int remaining_ = 0;               ///< Remaining quantity
+};

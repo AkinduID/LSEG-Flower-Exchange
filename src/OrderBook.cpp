@@ -35,9 +35,9 @@ void OrderBook::printOrderBook(const std::string& instrument) const {
 
         // BUY SIDE
         if (buyIt != buySide.orders.rend()) {
-            std::cout << std::left << std::setw(12) << buyListIt->orderId;
-            std::cout << std::right << std::setw(10) << buyListIt->quantity;
-            std::cout << std::right << std::setw(12) << std::fixed << std::setprecision(2) << buyListIt->price;
+            std::cout << std::left << std::setw(12) << buyListIt->orderId();
+            std::cout << std::right << std::setw(10) << buyListIt->remaining();
+            std::cout << std::right << std::setw(12) << std::fixed << std::setprecision(2) << buyListIt->price();
             
             ++buyListIt;
             if (buyListIt == buyIt->second.end()) {
@@ -55,9 +55,9 @@ void OrderBook::printOrderBook(const std::string& instrument) const {
         // SELL SIDE
         if (sellIt != sellSide.orders.end()) {
             std::cout << std::setfill(' ');
-            std::cout << std::right << std::setw(12) << std::fixed << std::setprecision(2) << sellListIt->price;
-            std::cout << std::right << std::setw(10) << sellListIt->quantity;
-            std::cout << std::left << std::setw(12) << sellListIt->orderId;
+            std::cout << std::right << std::setw(12) << std::fixed << std::setprecision(2) << sellListIt->price();
+            std::cout << std::right << std::setw(10) << sellListIt->remaining();
+            std::cout << std::left << std::setw(12) << sellListIt->orderId();
             
             ++sellListIt;
             if (sellListIt == sellIt->second.end()) {
@@ -82,45 +82,45 @@ void OrderBook::processOrder(Order& order) {
     matchOrder(order);
 
     // If still remaining → add to book
-    if (order.quantity > 0) {
+    if (order.remaining() > 0) {
         addOrder(order);
     }
 }
 
 bool OrderBook::isMatchingOrder(const Order& order) {
-    if (order.side == OrderSide::Buy) { // BUY
+    if (order.side() == OrderSide::Buy) { // BUY
         if (sellSide.orders.empty()) return false;
-        return sellSide.orders.begin()->first <= order.price;
+        return sellSide.orders.begin()->first <= order.price();
     } else { // SELL
         if (buySide.orders.empty()) return false;
-        return buySide.orders.rbegin()->first >= order.price;
+        return buySide.orders.rbegin()->first >= order.price();
     }
 }
 
 void OrderBook::matchOrder(Order& order) {
 
-    if (order.side == OrderSide::Buy) { // BUY against Sell Side (lowest price first)
+    if (order.side() == OrderSide::Buy) { // BUY against Sell Side (lowest price first)
 
-        while (order.quantity > 0 && !sellSide.orders.empty()) {
+        while (order.remaining() > 0 && !sellSide.orders.empty()) {
             auto it = sellSide.orders.begin(); // Lowest price
-            if (it->first <= order.price) {
+            if (it->first <= order.price()) {
                 auto& orderList = it->second;
                 auto listIt = orderList.begin();
 
-                int tradedQty = std::min(order.quantity, listIt->quantity);
+                int tradedQty = std::min(order.remaining(), listIt->remaining());
 
                 FilledOrder filled;
-                filled.orderId = listIt->orderId;
-                filled.clientOrderId = listIt->clientOrderId;
-                filled.price = listIt->price;
+                filled.orderId = listIt->orderId();
+                filled.clientOrderId = listIt->clientOrderId();
+                filled.price = listIt->price();
                 filled.quantity = tradedQty;
                 filled.side = OrderSide::Sell;
                 filledOrders.push_back(filled);
 
-                order.quantity -= tradedQty;
-                listIt->quantity -= tradedQty;
+                order.fill(tradedQty);
+                listIt->fill(tradedQty);
 
-                if (listIt->quantity == 0) {
+                if (listIt->isFilled()) {
                     orderList.erase(listIt);
                 }
 
@@ -135,26 +135,26 @@ void OrderBook::matchOrder(Order& order) {
     } else { // SELL against Buy Side (highest price first)
 
         // Using a while loop with direct erase to avoid reverse iterator complexities
-        while (order.quantity > 0 && !buySide.orders.empty()) {
+        while (order.remaining() > 0 && !buySide.orders.empty()) {
             auto it = buySide.orders.rbegin(); // Highest price
-            if (it->first >= order.price) {
+            if (it->first >= order.price()) {
                 auto& orderList = it->second;
                 auto listIt = orderList.begin();
 
-                int tradedQty = std::min(order.quantity, listIt->quantity);
+                int tradedQty = std::min(order.remaining(), listIt->remaining());
 
                 FilledOrder filled;
-                filled.orderId = listIt->orderId;
-                filled.clientOrderId = listIt->clientOrderId;
-                filled.price = listIt->price;
+                filled.orderId = listIt->orderId();
+                filled.clientOrderId = listIt->clientOrderId();
+                filled.price = listIt->price();
                 filled.quantity = tradedQty;
                 filled.side = OrderSide::Buy;
                 filledOrders.push_back(filled);
 
-                order.quantity -= tradedQty;
-                listIt->quantity -= tradedQty;
+                order.fill(tradedQty);
+                listIt->fill(tradedQty);
 
-                if (listIt->quantity == 0) {
+                if (listIt->isFilled()) {
                     orderList.erase(listIt);
                 }
 
@@ -172,7 +172,7 @@ void OrderBook::matchOrder(Order& order) {
 
 void OrderBook::addOrder(const Order& order) {
 
-    if (order.side == OrderSide::Buy) {
+    if (order.side() == OrderSide::Buy) {
         buySide.insertOrder(order, true);
 
     } else {

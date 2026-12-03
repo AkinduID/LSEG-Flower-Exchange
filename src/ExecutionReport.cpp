@@ -28,8 +28,8 @@ ExecutionReport ExecutionReport::createFillReport(const Order& restingOrder,
 	const std::string& instrument, OrderSide side, double price, int quantity) {
 
 	ExecutionReport r;
-	r.orderId = restingOrder.orderId;
-	r.clientOrderId = restingOrder.clientOrderId;
+	r.orderId = restingOrder.orderId();
+	r.clientOrderId = restingOrder.clientOrderId();
 	r.instrument = instrument;
 	r.side = side==OrderSide::Buy ? 1 : 2;
 	r.price = price;
@@ -45,10 +45,10 @@ ExecutionReport ExecutionReport::createAggressorReport(const Order& incomingOrde
 	const std::string& instrument, double price, int quantity, OrderStatus status) {
 
 	ExecutionReport r;
-	r.orderId = incomingOrder.orderId;
-	r.clientOrderId = incomingOrder.clientOrderId;
+	r.orderId = incomingOrder.orderId();
+	r.clientOrderId = incomingOrder.clientOrderId();
 	r.instrument = instrument;
-	r.side = incomingOrder.side==OrderSide::Buy ? 1 : 2;
+	r.side = incomingOrder.side()==OrderSide::Buy ? 1 : 2;
 	r.price = price;
 	r.quantity = quantity;
 	r.status = status;
@@ -62,12 +62,12 @@ ExecutionReport ExecutionReport::createNewReport(const Order& order,
 	const std::string& instrument) {
 
 	ExecutionReport r;
-	r.orderId = order.orderId;
-	r.clientOrderId = order.clientOrderId;
+	r.orderId = order.orderId();
+	r.clientOrderId = order.clientOrderId();
 	r.instrument = instrument;
-	r.side = order.side==OrderSide::Buy ? 1 : 2;
-	r.price = order.price;
-	r.quantity = order.quantity;
+	r.side = order.side()==OrderSide::Buy ? 1 : 2;
+	r.price = order.price();
+	r.quantity = order.remaining();
 	r.status = OrderStatus::New;
 	r.reason = "";
 	r.timestamp = Utils::getTimestamp();
@@ -79,12 +79,12 @@ ExecutionReport ExecutionReport::createRejectReport(const Order& order,
 	const InputOrder& inputOrder, const std::string& instrument, const std::string& reason) {
 
 	ExecutionReport r;
-	r.orderId = order.orderId;
-	r.clientOrderId = order.clientOrderId;
+	r.orderId = order.orderId();
+	r.clientOrderId = order.clientOrderId();
 	r.instrument = instrument;
 	r.side = inputOrder.side; // Use original side from input
-	r.price = order.price;
-	r.quantity = order.quantity;
+	r.price = order.price();
+	r.quantity = order.remaining();
 	r.status = OrderStatus::Rejected;
 	r.reason = reason;
 	r.timestamp = Utils::getTimestamp();

@@ -13,7 +13,6 @@ using namespace std;
  */
 class ExchangeSystem {
 public:
-    long long orderSequence = 0;    ///< Global sequence counter for time priority
     map<string, OrderBook> orderBooks; ///< Map of instrument to order book
     vector<ExecutionReport> reports;   ///< All execution reports
 
