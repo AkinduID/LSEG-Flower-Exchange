@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
 #include <stdexcept>
-#include "../include/Order.h"
+#include "domain/order.h"
 
 TEST(OrderTest, DefaultConstructor) {
     Order order;

@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
-#include "../include/Utils.h"
-#include "../include/Order.h"
+#include "util/utils.h"
+#include "domain/order.h"
 
 TEST(UtilsTest, GetStatusText) {
     EXPECT_EQ(Utils::getStatusText(OrderStatus::New), "New");

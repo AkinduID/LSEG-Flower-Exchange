@@ -1,10 +1,9 @@
-#ifndef LSEG_FLOWER_EXCHANGE_ORDERBOOKSIDE_H
-#define LSEG_FLOWER_EXCHANGE_ORDERBOOKSIDE_H
+#pragma once
 
 #include <list>
 #include <map>
 
-#include "Order.h"
+#include "domain/order.h"
 
 using namespace std;
 
@@ -24,5 +23,3 @@ public:
      */
     void insertOrder(const Order& order, bool isBuySide);
 };
-
-#endif // LSEG_FLOWER_EXCHANGE_ORDERBOOKSIDE_H

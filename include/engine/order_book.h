@@ -1,8 +1,7 @@
-#ifndef LSEG_FLOWER_EXCHANGE_ORDERBOOK_H
-#define LSEG_FLOWER_EXCHANGE_ORDERBOOK_H
+#pragma once
 
-#include "OrderBookSide.h"
-#include "Order.h"
+#include "engine/order_book_side.h"
+#include "domain/order.h"
 #include <vector>
 
 
@@ -59,5 +58,3 @@ private:
      */
     void addOrder(const Order& order);
 };
-
-#endif

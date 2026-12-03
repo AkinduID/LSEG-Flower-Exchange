@@ -1,7 +1,7 @@
-#include "../include/ExchangeSystem.h"
-#include "../include/Order.h"
-#include "../include/Utils.h"
-#include "../include/ExecutionReport.h"
+#include "engine/exchange_system.h"
+#include "domain/order.h"
+#include "util/utils.h"
+#include "domain/execution_report.h"
 
 #include <fstream>
 #include <sstream>

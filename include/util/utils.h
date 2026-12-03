@@ -1,8 +1,9 @@
 // Converts InputOrder to validated Order (OrderBookOrder)
 
 #pragma once
+
 #include <string>
-#include "../include/Order.h"
+#include "domain/order.h"
 
 /**
  * @namespace Utils

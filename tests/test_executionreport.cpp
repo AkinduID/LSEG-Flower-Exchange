@@ -1,5 +1,5 @@
 #include <gtest/gtest.h>
-#include "../include/ExecutionReport.h"
+#include "domain/execution_report.h"
 
 TEST(ExecutionReportTest, DefaultConstructor) {
     ExecutionReport er;

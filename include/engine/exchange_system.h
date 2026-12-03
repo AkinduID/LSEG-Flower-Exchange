@@ -1,9 +1,11 @@
+#pragma once
+
 #include <map>
 #include <vector>
 
-#include "ExecutionReport.h"
-#include "OrderBook.h"
-#include "Order.h"
+#include "domain/execution_report.h"
+#include "order_book.h"
+#include "domain/order.h"
 
 using namespace std;
 

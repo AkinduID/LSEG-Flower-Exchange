@@ -1,7 +1,7 @@
 #include <gtest/gtest.h>
-#include "../include/FileHandler.h"
-#include "../include/Order.h"
-#include "../include/ExecutionReport.h"
+#include "io/csv_handler.h"
+#include "domain/order.h"
+#include "domain/execution_report.h"
 #include <fstream>
 
 TEST(FileHandlerTest, ReadOrdersFromFile_EmptyFile) {

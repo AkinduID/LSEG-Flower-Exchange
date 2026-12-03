@@ -1,5 +1,5 @@
 #include <gtest/gtest.h>
-#include "../include/ExchangeSystem.h"
+#include "engine/exchange_system.h"
 
 TEST(ExchangeSystemTest, DefaultConstructor) {
     ExchangeSystem es;
