@@ -13,9 +13,9 @@ TEST(ExchangeSystemTest, ProcessValidAndInvalidOrders) {
     std::vector<InputOrder> orders = {validOrder, invalidOrder};
     es.processOrders(orders);
     // Should have at least one report for valid and one for invalid
-    EXPECT_GE(es.reports.size(), 2);
+    EXPECT_GE(es.reports().size(), 2);
     bool foundReject = false, foundNew = false;
-    for (const auto& r : es.reports) {
+    for (const auto& r : es.reports()) {
         if (r.status == OrderStatus::Rejected) foundReject = true;
         if (r.status == OrderStatus::New) foundNew = true;
     }
