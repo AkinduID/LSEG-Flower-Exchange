@@ -23,4 +23,26 @@ TEST(ExchangeSystemTest, ProcessValidAndInvalidOrders) {
     EXPECT_TRUE(foundNew);
 }
 
-// Add more ExchangeSystem tests here
+TEST(ExchangeSystemTest, ValidatesOrderSizeBoundsAndIncrement) {
+    ExchangeSystem es;
+    const std::vector<InputOrder> orders = {
+        InputOrder("min-valid", "Rose", 1, 10.0, 10),
+        InputOrder("below-min", "Rose", 1, 10.0, 9),
+        InputOrder("max-valid", "Rose", 1, 10.0, 990),
+        InputOrder("max-exclusive", "Rose", 1, 10.0, 1000),
+        InputOrder("wrong-increment", "Rose", 1, 10.0, 15)
+    };
+
+    es.processOrders(orders);
+
+    std::map<std::string, OrderStatus> statusByClientOrderId;
+    for (const auto& report : es.reports()) {
+        statusByClientOrderId[report.client_order_id] = report.status;
+    }
+
+    EXPECT_EQ(statusByClientOrderId["min-valid"], OrderStatus::New);
+    EXPECT_EQ(statusByClientOrderId["below-min"], OrderStatus::Rejected);
+    EXPECT_EQ(statusByClientOrderId["max-valid"], OrderStatus::New);
+    EXPECT_EQ(statusByClientOrderId["max-exclusive"], OrderStatus::Rejected);
+    EXPECT_EQ(statusByClientOrderId["wrong-increment"], OrderStatus::Rejected);
+}

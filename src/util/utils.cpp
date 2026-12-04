@@ -33,35 +33,6 @@ std::string generateOrderId() {
     return "ord" + std::to_string(counter++);
 }
 
-bool validateOrder(const Order& o, std::string& reason) {
-
-    if (o.instrument() != "Rose" &&
-        o.instrument() != "Lavender" &&
-        o.instrument() != "Lotus" &&
-        o.instrument() != "Tulip" &&
-        o.instrument() != "Orchid") {
-        reason = "Invalid Instrument";
-        return false;
-    }
-
-    if (o.side() != OrderSide::Buy && o.side() != OrderSide::Sell) {
-        reason = "Invalid Side";
-        return false;
-    }
-
-    if (o.remaining() < 10 || o.remaining() >= 1000 || o.remaining() % 10 != 0) {
-        reason = "Invalid Size";
-        return false;
-    }
-
-    if (o.price() <= 0) {
-        reason = "Invalid Price";
-        return false;
-    }
-
-    return true;
-}
-
 Order convertInputOrderToOrder(const InputOrder& input, std::string orderId) {
     OrderSide side = static_cast<OrderSide>(0);
     if (input.side == 1) side = OrderSide::Buy;
