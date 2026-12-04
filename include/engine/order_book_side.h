@@ -5,21 +5,41 @@
 
 #include "domain/order.h"
 
-using namespace std;
-
 /**
  * @class OrderBookSide
  * @brief Represents one side (buy or sell) of an order book, managing orders at each price level.
  */
+template <typename PriceCompare>
 class OrderBookSide {
+private:
+    std::map<double, std::list<Order>, PriceCompare> orders_; ///< Best price is always at the beginning
+
 public:
-    map<double, list<Order>> orders; ///< Map of price to list of orders at that price level
+
+    /**
+     * @brief Returns the orders in the order book side.
+     *
+     * @return The orders in the order book side.
+     */
+    const std::map<double, std::list<Order>, PriceCompare>& getOrders() const {
+        return orders_;
+    }
+
+    std::list<Order>& getBestPriceLevelOrders() {
+        return orders_.begin()->second;
+    }
 
     /**
      * @brief Inserts an order into the order book side.
      *
      * @param order The order to insert.
-     * @param isBuySide True if this is the buy side, false for the sell side.
      */
-    void insertOrder(const Order& order, bool isBuySide);
+    void insertOrder(const Order& order) {
+        orders_[order.price()].push_back(order);
+    }
+
+    void erasePriceLevel(double price) {
+        orders_.erase(price);
+    }
 };
+

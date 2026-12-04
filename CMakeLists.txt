@@ -31,7 +31,6 @@ add_executable(LSEG_Flower_Exchange
         src/domain/order.cpp
         src/domain/execution_report.cpp
         src/engine/order_book.cpp
-        src/engine/order_book_side.cpp
         src/engine/exchange_system.cpp
         src/util/utils.cpp
         src/io/csv_handler.cpp
@@ -44,7 +43,6 @@ set(SRC_FILES
         src/domain/order.cpp
         src/domain/execution_report.cpp
         src/engine/order_book.cpp
-        src/engine/order_book_side.cpp
         src/engine/exchange_system.cpp
         src/util/utils.cpp
         src/io/csv_handler.cpp

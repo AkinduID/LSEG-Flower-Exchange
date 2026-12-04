@@ -1,8 +1,8 @@
 #pragma once
 
 #include "engine/order_book_side.h"
-#include "domain/order.h"
 #include <vector>
+#include <functional>
 
 
 /**
@@ -22,10 +22,29 @@ struct FilledOrder {
  * @brief Represents the order book for a single instrument, with buy and sell sides.
  */
 class OrderBook {
+private:
+    OrderBookSide<std::greater<double>> buy_side_; ///< Buy side of the book, highest price first
+    OrderBookSide<std::less<double>> sell_side_; ///< Sell side of the book, lowest price first
+    std::vector<FilledOrder> filled_orders_;  ///< Track orders that got filled
+
+    /**
+     * @brief Check if an order can be matched.
+     */
+    bool isMatchingOrder(const Order& order);
+    /**
+     * @brief Match an order with the opposite side.
+     */
+    void matchOrder(Order& order);
+    /**
+     * @brief Add an order to the appropriate side.
+     */
+    void addOrder(const Order& order);
+
 public:
-    OrderBookSide buy_side; ///< Buy side of the book
-    OrderBookSide sell_side; ///< Sell side of the book
-    std::vector<FilledOrder> filled_orders;  ///< Track orders that got filled
+
+    const OrderBookSide<std::greater<double>>& getBuySide() const { return buy_side_; }
+    const OrderBookSide<std::less<double>>& getSellSide() const { return sell_side_; }
+    const std::vector<FilledOrder>& getFilledOrders() const { return filled_orders_; }
 
     /**
      * @brief Process an order (match or add to book).
@@ -42,19 +61,5 @@ public:
     /**
      * @brief Clear the filled orders vector.
      */
-    void clearFilledOrders() { filled_orders.clear(); }
-
-private:
-    /**
-     * @brief Check if an order can be matched.
-     */
-    bool isMatchingOrder(const Order& order);
-    /**
-     * @brief Match an order with the opposite side.
-     */
-    void matchOrder(Order& order);
-    /**
-     * @brief Add an order to the appropriate side.
-     */
-    void addOrder(const Order& order);
+    void clearFilledOrders() { filled_orders_.clear(); }
 };
