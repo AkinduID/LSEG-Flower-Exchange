@@ -20,7 +20,7 @@ set(HEADER_FILES
         include/engine/exchange_system.h
         include/engine/order_book.h
         include/engine/order_book_side.h
-        include/io/csv_handler.h
+        include/io/io_handler.h
         include/util/utils.h
 )
 
@@ -33,7 +33,7 @@ add_executable(LSEG_Flower_Exchange
         src/engine/order_book.cpp
         src/engine/exchange_system.cpp
         src/util/utils.cpp
-        src/io/csv_handler.cpp
+        src/io/io_handler.cpp
 )
 
 target_include_directories(LSEG_Flower_Exchange PRIVATE include)
@@ -45,7 +45,7 @@ set(SRC_FILES
         src/engine/order_book.cpp
         src/engine/exchange_system.cpp
         src/util/utils.cpp
-        src/io/csv_handler.cpp
+        src/io/io_handler.cpp
 )
 
 # Tests
