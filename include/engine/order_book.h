@@ -53,12 +53,6 @@ public:
     void processOrder(Order& order);
 
     /**
-     * @brief Print the current state of the order book.
-     * @param instrument The instrument name.
-     */
-    void printOrderBook(const std::string& instrument) const;
-
-    /**
      * @brief Clear the filled orders vector.
      */
     void clearFilledOrders() { filled_orders_.clear(); }
