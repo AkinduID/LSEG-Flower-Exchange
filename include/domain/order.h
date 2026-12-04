@@ -75,4 +75,6 @@ public:
     double price() const { return price_; }
     int remaining() const { return remaining_; }
     bool isFilled() const { return remaining_ == 0; }
+
+    static Order InputToOrder(const InputOrder& input, std::string orderId);
 };

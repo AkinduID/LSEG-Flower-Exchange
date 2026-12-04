@@ -15,7 +15,7 @@ using namespace std;
 
 void ExchangeSystem::processOrders(const std::vector<InputOrder>& inputOrders) {
     for (const auto& inputOrder : inputOrders) {
-        Order order = Utils::convertInputOrderToOrder(inputOrder, Utils::generateOrderId());
+        Order order = Order::InputToOrder(inputOrder, Utils::generateOrderId());
         const std::string reason = validateOrder(order);
         if (!reason.empty()) {
             ExecutionReport r = ExecutionReport::createRejectReport(order, inputOrder, order.instrument(), reason);

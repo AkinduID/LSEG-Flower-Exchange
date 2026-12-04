@@ -5,7 +5,6 @@
 #include <string>
 #include <sstream>
 #include <iomanip>
-#include <utility>
 
 namespace Utils {
 
@@ -31,14 +30,6 @@ std::string getTimestamp() {
 std::string generateOrderId() {
     static int counter = 1;
     return "ord" + std::to_string(counter++);
-}
-
-Order convertInputOrderToOrder(const InputOrder& input, std::string orderId) {
-    OrderSide side = static_cast<OrderSide>(0);
-    if (input.side == 1) side = OrderSide::Buy;
-    else if (input.side == 2) side = OrderSide::Sell;
-    return Order(std::move(orderId), input.client_order_id, input.instrument,
-        side, input.price, input.quantity);
 }
 
 } // namespace Utils

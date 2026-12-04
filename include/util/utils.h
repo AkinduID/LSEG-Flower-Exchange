@@ -30,6 +30,4 @@ namespace Utils {
      * @return System-generated order ID string.
      */
     std::string generateOrderId();
-
-    Order convertInputOrderToOrder(const InputOrder& input, std::string orderId);
 }
