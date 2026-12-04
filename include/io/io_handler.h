@@ -1,14 +1,16 @@
 #pragma once
+
 #include <vector>
 #include <string>
-#include "Order.h"
-#include "ExecutionReport.h"
+#include "domain/order.h"
+#include "domain/execution_report.h"
+#include "engine/order_book.h"
 
 /**
- * @class FileHandler
+ * @class io
  * @brief Handles reading orders from and writing reports to CSV files.
  */
-class FileHandler {
+class io {
 public:
 	/**
 	 * @brief Read orders from a CSV file.
@@ -24,4 +26,10 @@ public:
 	 */
 	static void writeReportsToFile(const std::string& filePath, 
 		const std::vector<ExecutionReport>& reports);
+
+	/**
+     * @brief Print the current state of the order book.
+     * @param instrument The instrument name.
+     */
+    static void printOrderBook(const OrderBook& orderBook, const std::string& instrument);
 };

@@ -1,10 +1,9 @@
     
-#ifndef LSEG_FLOWER_EXCHANGE_EXECUTIONREPORT_H
-#define LSEG_FLOWER_EXCHANGE_EXECUTIONREPORT_H
+#pragma once
 
 #include <string>
-#include "Order.h"
-#include "OrderBook.h"
+#include "order.h"
+#include "engine/order_book.h"
 
 /**
  * @class ExecutionReport
@@ -12,8 +11,8 @@
  */
 class ExecutionReport {
 public:
-    std::string orderId;           ///< System-generated order ID
-    std::string clientOrderId;     ///< Client-supplied order ID
+    std::string order_id;          ///< System-generated order ID
+    std::string client_order_id;   ///< Client-supplied order ID
     std::string instrument;        ///< Instrument/flower type
     int side;                ///< Order side (Buy/Sell)
     double price;                  ///< Execution price
@@ -50,5 +49,3 @@ public:
     static ExecutionReport createRejectReport(const Order& order,
         const InputOrder& inputOrder, const std::string& instrument, const std::string& reason);
 };
-
-#endif

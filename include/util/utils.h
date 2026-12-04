@@ -1,8 +1,10 @@
 // Converts InputOrder to validated Order (OrderBookOrder)
 
 #pragma once
+
 #include <string>
-#include "../include/Order.h"
+#include "domain/order.h"
+#include "engine/validate_order.h"
 
 /**
  * @namespace Utils
@@ -28,13 +30,4 @@ namespace Utils {
      * @return System-generated order ID string.
      */
     std::string generateOrderId();
-
-    /**
-     * @brief Validate an order's fields.
-     * @param order The order to validate.
-     * @param reason Output parameter for the reason if invalid.
-     * @return True if valid, false otherwise.
-     */
-    bool validateOrder(const Order& order, std::string& reason);
-    Order convertInputOrderToOrder(const InputOrder& input, std::string orderId);
 }

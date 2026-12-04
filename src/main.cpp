@@ -1,7 +1,7 @@
 #include <iostream>
 #include <chrono>
-#include "../include/ExchangeSystem.h"
-#include "../include/FileHandler.h"
+#include "engine/exchange_system.h"
+#include "io/io_handler.h"
 
 using namespace std;
 using namespace std::chrono;
@@ -29,13 +29,13 @@ int main(int argc, char* argv[]) {
 
     ExchangeSystem exchange;
     chrono::steady_clock::time_point start = chrono::steady_clock::now();
-    std::vector<InputOrder> orders = FileHandler::readOrdersFromFile(input_path);
+    std::vector<InputOrder> orders = io::readOrdersFromFile(input_path);
     exchange.processOrders(orders);
-    FileHandler::writeReportsToFile(output_path, exchange.reports);
+    io::writeReportsToFile(output_path, exchange.reports());
     chrono::steady_clock::time_point end = chrono::steady_clock::now();
 
-    for (auto it = exchange.orderBooks.begin(); it != exchange.orderBooks.end(); ++it) {
-        it->second.printOrderBook(it->first);
+    for (auto it = exchange.books().begin(); it != exchange.books().end(); ++it) {
+        io::printOrderBook(it->second, it->first);
     }
 
     auto duration = chrono::duration_cast<chrono::microseconds>(end - start);

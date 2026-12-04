@@ -1,22 +1,22 @@
 #include <gtest/gtest.h>
-#include "../include/FileHandler.h"
-#include "../include/Order.h"
-#include "../include/ExecutionReport.h"
+#include "io/io_handler.h"
+#include "domain/order.h"
+#include "domain/execution_report.h"
 #include <fstream>
 
-TEST(FileHandlerTest, ReadOrdersFromFile_EmptyFile) {
+TEST(ioTest, ReadOrdersFromFile_EmptyFile) {
     std::ofstream file("test_empty.csv");
     file << "ClientOrderId,Instrument,Side,Quantity,Price\n";
     file.close();
-    auto orders = FileHandler::readOrdersFromFile("test_empty.csv");
+    auto orders = io::readOrdersFromFile("test_empty.csv");
     EXPECT_TRUE(orders.empty());
     std::remove("test_empty.csv");
 }
 
-TEST(FileHandlerTest, WriteReportsToFile) {
+TEST(ioTest, WriteReportsToFile) {
     ExecutionReport r;
-    r.orderId = "ord1";
-    r.clientOrderId = "cl1";
+    r.order_id = "ord1";
+    r.client_order_id = "cl1";
     r.instrument = "Rose";
     r.side = 1;
     r.status = OrderStatus::New;
@@ -24,7 +24,7 @@ TEST(FileHandlerTest, WriteReportsToFile) {
     r.price = 10.0;
     r.timestamp = "20220101-120000";
     std::vector<ExecutionReport> reports = { r };
-    FileHandler::writeReportsToFile("test_report.csv", reports);
+    io::writeReportsToFile("test_report.csv", reports);
     std::ifstream file("test_report.csv");
     std::string line;
     std::getline(file, line);
