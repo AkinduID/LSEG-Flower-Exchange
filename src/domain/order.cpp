@@ -18,10 +18,6 @@ Order::Order(std::string orderId, std::string clientOrderId, std::string instrum
       price_(price),
       remaining_(quantity) {}
 
-bool Order::operator==(const Order& other) const {
-    return client_order_id_ == other.client_order_id_;
-}
-
 Order Order::InputToOrder(const InputOrder& input, std::string orderId) {
     OrderSide side = static_cast<OrderSide>(0);
     if (input.side == 1) side = OrderSide::Buy;

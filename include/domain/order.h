@@ -28,9 +28,6 @@ struct InputOrder {
     double price;
 
     InputOrder() = default;
-        InputOrder(const std::string& clientOrderId_, const std::string& instrument_, int side_,
-            double price_, int quantity_) : client_order_id(clientOrderId_), instrument(instrument_),
-            side(side_), quantity(quantity_), price(price_) {}
 };
 
 /**
@@ -48,19 +45,10 @@ private:
 
 public:
     /**
-     * @brief Default constructor.
-     */
-    Order() = default;
-    /**
      * @brief Parameterized constructor.
      */
     Order(std::string orderId, std::string clientOrderId, std::string instrument,
         OrderSide side, double price, int quantity);
-
-    /**
-     * @brief Equality operator for orders.
-     */
-    bool operator==(const Order& other) const;
 
     /**
      * @brief Apply an executed quantity to this order.

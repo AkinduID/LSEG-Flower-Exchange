@@ -2,6 +2,22 @@
 #include "engine/exchange_system.h"
 #include "util/utils.h"
 
+namespace {
+InputOrder makeInputOrder(const std::string& clientOrderId,
+                          const std::string& instrument,
+                          int side,
+                          double price,
+                          int quantity) {
+    InputOrder order;
+    order.client_order_id = clientOrderId;
+    order.instrument = instrument;
+    order.side = side;
+    order.price = price;
+    order.quantity = quantity;
+    return order;
+}
+}
+
 TEST(ExchangeSystemTest, DefaultConstructor) {
     ExchangeSystem es;
     // Add checks for default state
@@ -9,8 +25,8 @@ TEST(ExchangeSystemTest, DefaultConstructor) {
 
 TEST(ExchangeSystemTest, ProcessValidAndInvalidOrders) {
     ExchangeSystem es;
-    InputOrder validOrder("cl1", "Rose", 2, 10.5, 100);
-    InputOrder invalidOrder("cl2", "Invalid", 2, 10.5, 100);
+    InputOrder validOrder = makeInputOrder("cl1", "Rose", 2, 10.5, 100);
+    InputOrder invalidOrder = makeInputOrder("cl2", "Invalid", 2, 10.5, 100);
     std::vector<InputOrder> orders = {validOrder, invalidOrder};
     es.processOrders(orders);
     // Should have at least one report for valid and one for invalid
@@ -27,11 +43,11 @@ TEST(ExchangeSystemTest, ProcessValidAndInvalidOrders) {
 TEST(ExchangeSystemTest, ValidatesOrderSizeBoundsAndIncrement) {
     ExchangeSystem es;
     const std::vector<InputOrder> orders = {
-        InputOrder("min-valid", "Rose", 1, 10.0, 10),
-        InputOrder("below-min", "Rose", 1, 10.0, 9),
-        InputOrder("max-valid", "Rose", 1, 10.0, 990),
-        InputOrder("max-exclusive", "Rose", 1, 10.0, 1000),
-        InputOrder("wrong-increment", "Rose", 1, 10.0, 15)
+        makeInputOrder("min-valid", "Rose", 1, 10.0, 10),
+        makeInputOrder("below-min", "Rose", 1, 10.0, 9),
+        makeInputOrder("max-valid", "Rose", 1, 10.0, 990),
+        makeInputOrder("max-exclusive", "Rose", 1, 10.0, 1000),
+        makeInputOrder("wrong-increment", "Rose", 1, 10.0, 15)
     };
 
     es.processOrders(orders);
