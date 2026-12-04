@@ -1,5 +1,6 @@
 #include <gtest/gtest.h>
 #include "engine/exchange_system.h"
+#include "util/utils.h"
 
 TEST(ExchangeSystemTest, DefaultConstructor) {
     ExchangeSystem es;
@@ -45,4 +46,12 @@ TEST(ExchangeSystemTest, ValidatesOrderSizeBoundsAndIncrement) {
     EXPECT_EQ(statusByClientOrderId["max-valid"], OrderStatus::New);
     EXPECT_EQ(statusByClientOrderId["max-exclusive"], OrderStatus::Rejected);
     EXPECT_EQ(statusByClientOrderId["wrong-increment"], OrderStatus::Rejected);
+}
+
+TEST(ExchangeSystemTest, ValidateOrderReturnsReasonOrEmptyString) {
+    const Order validOrder("o1", "c1", "Rose", OrderSide::Buy, 10.0, 10);
+    const Order invalidOrder("o2", "c2", "Invalid", OrderSide::Buy, 10.0, 10);
+
+    EXPECT_TRUE(validateOrder(validOrder).empty());
+    EXPECT_EQ(validateOrder(invalidOrder), "Invalid Instrument");
 }

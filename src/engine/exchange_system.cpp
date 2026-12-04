@@ -2,6 +2,7 @@
 #include "domain/order.h"
 #include "util/utils.h"
 #include "domain/execution_report.h"
+#include "engine/validate_order.h"
 
 #include <fstream>
 #include <sstream>
@@ -15,8 +16,8 @@ using namespace std;
 void ExchangeSystem::processOrders(const std::vector<InputOrder>& inputOrders) {
     for (const auto& inputOrder : inputOrders) {
         Order order = Utils::convertInputOrderToOrder(inputOrder, Utils::generateOrderId());
-        string reason;
-        if (!Utils::validateOrder(order, reason)) {
+        const std::string reason = validateOrder(order);
+        if (!reason.empty()) {
             ExecutionReport r = ExecutionReport::createRejectReport(order, inputOrder, order.instrument(), reason);
             reports_.push_back(r);
             continue;

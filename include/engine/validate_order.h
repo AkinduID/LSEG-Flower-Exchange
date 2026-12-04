@@ -4,14 +4,10 @@
 
 #include "domain/order.h"
 
-namespace Utils {
 
 /**
  * @brief Validate an order's fields.
  * @param order The order to validate.
- * @param reason Output parameter for the reason if invalid.
- * @return True if the order is valid, false otherwise.
+ * @return An empty string if valid, otherwise the validation failure reason.
  */
-bool validateOrder(const Order& order, std::string& reason);
-
-} // namespace Utils
+std::string validateOrder(const Order& order);

@@ -14,39 +14,30 @@ constexpr int ORDER_SIZE_INCREMENT = 10;
 constexpr double MIN_VALID_ORDER_PRICE = 0.0;
 }
 
-namespace Utils {
-
-bool validateOrder(const Order& order, std::string& reason) {
+std::string validateOrder(const Order& order) {
     const auto validInstrument = std::find(
         VALID_INSTRUMENTS.begin(),
         VALID_INSTRUMENTS.end(),
         order.instrument()
     );
     if (validInstrument == VALID_INSTRUMENTS.end()) {
-        reason = "Invalid Instrument";
-        return false;
+        return "Invalid Instrument";
     }
 
     if (order.side() != OrderSide::Buy && order.side() != OrderSide::Sell) {
-        reason = "Invalid Side";
-        return false;
+        return "Invalid Side";
     }
 
     if (order.remaining() < MIN_ORDER_SIZE ||
         order.remaining() >= MAX_ORDER_SIZE_EXCLUSIVE ||
         order.remaining() % ORDER_SIZE_INCREMENT != 0
     ) {
-        reason = "Invalid Size";
-        return false;
+        return "Invalid Size";
     }
 
     if (order.price() <= MIN_VALID_ORDER_PRICE) {
-        reason = "Invalid Price";
-        return false;
+        return "Invalid Price";
     }
 
-    reason.clear();
-    return true;
+    return {};
 }
-
-} // namespace Utils
