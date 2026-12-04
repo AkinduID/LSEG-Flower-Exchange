@@ -22,16 +22,11 @@ class OrderBook {
 private:
     OrderBookSide<std::greater<double>> buy_side_; // Buy side of the book, highest price first
     OrderBookSide<std::less<double>> sell_side_;   // Sell side of the book, lowest price first
-    std::vector<FilledOrder> filled_orders_;
 
 public:
     const OrderBookSide<std::greater<double>>& getBuySide() const { return buy_side_; }
     const OrderBookSide<std::less<double>>& getSellSide() const { return sell_side_; }
-    const std::vector<FilledOrder>& getFilledOrders() const { return filled_orders_; }
 
     /** Process an order (match or add to book). */
-    void processOrder(Order& order);
-
-    /** Clear the filled orders vector. */
-    void clearFilledOrders() { filled_orders_.clear(); }
+    std::vector<FilledOrder> processOrder(Order& order);
 };
