@@ -61,3 +61,10 @@ cmake-build-*/
 
 # VSCode
 .vscode/
+
+# Keep only the sample CSVs in data/
+/data/*.csv
+/data/input/*
+!/data/input/sample_input.csv
+/data/output/*
+!/data/output/sample_output.csv

@@ -31,15 +31,18 @@ if APP_EXECUTABLE is None:
 def run_application(order_file, output_file):
     """
     Runs the application with the given order file and writes output to output_file.
-    Assumes the application takes input and output file paths as arguments.
     """
     # Run the app in the directory where the executable resides
     app_dir = os.path.dirname(APP_EXECUTABLE)
     print(f'Running application: {APP_EXECUTABLE} with input: {order_file} and output: {output_file}')
-    # The application uses a hardcoded output path, so only pass the input file
+    os.makedirs(os.path.dirname(output_file), exist_ok=True)
+    if os.path.exists(output_file):
+        os.remove(output_file)
+
     result = subprocess.run([
         APP_EXECUTABLE,
-        order_file
+        order_file,
+        output_file
     ], capture_output=True, text=True, cwd=app_dir if app_dir else None)
     print(result.stdout)
     return result.returncode, result.stdout, result.stderr
@@ -107,6 +110,10 @@ def main():
         rc, out, err = run_application(input_path, output_path)
         if rc != 0:
             print(f'  ERROR: Application failed for {filename}: {err}')
+            failed = True
+            continue
+        if not os.path.isfile(output_path):
+            print(f'  ERROR: Application did not create the output file: {output_path}')
             failed = True
             continue
         if not os.path.exists(expected_path):
