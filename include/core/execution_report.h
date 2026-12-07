@@ -2,8 +2,8 @@
 #pragma once
 
 #include <string>
-#include "engine/order.h"
-#include "engine/order_book.h"
+#include "core/order.h"
+#include "core/order_book.h"
 
 /** Status of the order */
 enum class OrderStatus {
