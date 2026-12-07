@@ -18,9 +18,4 @@ namespace Utils {
      */
     std::string getTimestamp();
 
-    /**
-     * @brief Generate a unique order ID.
-     * @return System-generated order ID string.
-     */
-    std::string generateOrderId();
 }

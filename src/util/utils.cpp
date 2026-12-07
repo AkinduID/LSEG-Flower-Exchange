@@ -19,9 +19,4 @@ std::string getTimestamp() {
     return std::string(buffer);
 }
 
-std::string generateOrderId() {
-    static int counter = 1;
-    return "ord" + std::to_string(counter++);
-}
-
 } // namespace Utils

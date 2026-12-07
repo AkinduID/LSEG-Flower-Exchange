@@ -1,6 +1,5 @@
 #include "engine/exchange_system.h"
 #include "domain/order.h"
-#include "util/utils.h"
 #include "domain/execution_report.h"
 #include "engine/validate_order.h"
 
@@ -15,7 +14,7 @@ using namespace std;
 
 void ExchangeSystem::processOrders(const std::vector<InputOrder>& inputOrders) {
     for (const auto& inputOrder : inputOrders) {
-        Order order = Order::InputToOrder(inputOrder, Utils::generateOrderId());
+        Order order = Order::InputToOrder(inputOrder, generateOrderId());
         const std::string reason = validateOrder(order);
         if (!reason.empty()) {
             ExecutionReport r = ExecutionReport::createRejectReport(order, inputOrder, order.instrument(), reason);
@@ -33,5 +32,10 @@ void ExchangeSystem::processOrders(const std::vector<InputOrder>& inputOrders) {
             reports_.push_back(ExecutionReport::createNewReport(order, order.instrument()));
         }
     }
+}
+
+std::string ExchangeSystem::generateOrderId() {
+    static int counter = 1;
+    return "ord" + std::to_string(counter++);
 }
 

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <map>
+#include <string>
 #include <vector>
 
 #include "domain/execution_report.h"
@@ -13,17 +14,20 @@
  */
 class ExchangeSystem {
 private:
-    std::map<std::string, OrderBook> order_books_; ///< Map of instrument to order book
-    std::vector<ExecutionReport> reports_;   ///< All execution reports
+    std::map<std::string, OrderBook> order_books_; // Map of instrument to order book
+    std::vector<ExecutionReport> reports_;   // All execution reports
 
 public:
 
-    /**
-     * @brief Process a list of orders, updating order books and generating reports.
-     * @param inputOrders Vector of input orders to process.
-     */
+    /** Process a list of input orders, updating order books and generating reports. */
     void processOrders(const std::vector<InputOrder>& inputOrders);
 
+    /** Get the execution reports generated during order processing. */
     const std::vector<ExecutionReport>& reports() const { return reports_; }
+
+    /** Get the current state of all order books. */
     const std::map<std::string, OrderBook>& books() const { return order_books_; }
+
+    /** Generate a unique order ID. */
+    std::string generateOrderId();
 };

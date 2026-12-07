@@ -23,6 +23,13 @@ TEST(ExchangeSystemTest, DefaultConstructor) {
     // Add checks for default state
 }
 
+TEST(ExchangeSystemTest, GenerateOrderIdUnique) {
+    ExchangeSystem es;
+    const std::string firstId = es.generateOrderId();
+    const std::string secondId = es.generateOrderId();
+    EXPECT_NE(firstId, secondId);
+}
+
 TEST(ExchangeSystemTest, ProcessValidAndInvalidOrders) {
     ExchangeSystem es;
     InputOrder validOrder = makeInputOrder("cl1", "Rose", 2, 10.5, 100);
