@@ -63,4 +63,7 @@ public:
 
     /** Get the status text for an execution status code. */
     static std::string getStatusText(OrderStatus status);
+
+    /** Get the current timestamp as a string. YYYYMMDD-HHMMSS format. */
+    static std::string getTimestamp();
 };

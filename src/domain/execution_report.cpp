@@ -3,8 +3,11 @@
 //
 
 #include "domain/order.h"
-#include "util/utils.h"
 #include "domain/execution_report.h"
+
+#include <chrono>
+#include <ctime>
+#include <string>
 
 
 ExecutionReport ExecutionReport::createFillReport(const FilledOrder& filledOrder, 
@@ -19,7 +22,7 @@ ExecutionReport ExecutionReport::createFillReport(const FilledOrder& filledOrder
 	report.quantity_ = quantity;
 	report.status_ = OrderStatus::Fill;
 	report.reason_ = "";
-	report.timestamp_ = Utils::getTimestamp();
+	report.timestamp_ = ExecutionReport::getTimestamp();
 	return report;
 }
 
@@ -36,7 +39,7 @@ ExecutionReport ExecutionReport::createFillReport(const Order& restingOrder,
 	report.quantity_ = quantity;
 	report.status_ = OrderStatus::Fill;
 	report.reason_ = "";
-	report.timestamp_ = Utils::getTimestamp();
+	report.timestamp_ = ExecutionReport::getTimestamp();
 	return report;
 }
 
@@ -53,7 +56,7 @@ ExecutionReport ExecutionReport::createAggressorReport(const Order& incomingOrde
 	report.quantity_ = quantity;
 	report.status_ = status;
 	report.reason_ = "";
-	report.timestamp_ = Utils::getTimestamp();
+	report.timestamp_ = ExecutionReport::getTimestamp();
 	return report;
 }
 
@@ -70,7 +73,7 @@ ExecutionReport ExecutionReport::createNewReport(const Order& order,
 	report.quantity_ = order.remaining();
 	report.status_ = OrderStatus::New;
 	report.reason_ = "";
-	report.timestamp_ = Utils::getTimestamp();
+	report.timestamp_ = ExecutionReport::getTimestamp();
 	return report;
 }
 
@@ -87,7 +90,7 @@ ExecutionReport ExecutionReport::createRejectReport(const Order& order,
 	report.quantity_ = order.remaining();
 	report.status_ = OrderStatus::Rejected;
 	report.reason_ = reason;
-	report.timestamp_ = Utils::getTimestamp();
+	report.timestamp_ = ExecutionReport::getTimestamp();
 	return report;
 }
 
@@ -99,4 +102,13 @@ std::string ExecutionReport::getStatusText(OrderStatus status) {
         case OrderStatus::Pfill: return "Pfill";
         default: return "Unknown";
     }
+}
+
+std::string ExecutionReport::getTimestamp() {
+    auto now = std::chrono::system_clock::now();
+    auto time = std::chrono::system_clock::to_time_t(now);
+    tm* tm_ptr = std::localtime(&time);
+    char buffer[32];
+    std::strftime(buffer, sizeof(buffer), "%Y%m%d-%H%M%S", tm_ptr);
+    return std::string(buffer);
 }
