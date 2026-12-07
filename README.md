@@ -17,11 +17,60 @@ The system reads buy and sell orders from a CSV file, processes them using an **
 
 ## System Architecture
 
-![img.png](images/img.png)
+```mermaid
+flowchart LR
+    subgraph Application["Application"]
+        Main["main.cpp"]
+    end
+
+    subgraph Adapters["Input / output adapters"]
+        Input["input<br/>src/input"]
+        Output["output<br/>src/output"]
+    end
+
+    subgraph Core["Core exchange<br/>include/core and src/core"]
+        Exchange["ExchangeSystem"]
+        Order["Order / InputOrder"]
+        OrderBook["OrderBook"]
+        OrderBookSide["OrderBookSide<br/>buy and sell sides"]
+        ExecReport["ExecReport / OrderStatus"]
+        FilledOrder["FilledOrder"]
+    end
+
+    Main -->|uses| Input
+    Main -->|uses| Exchange
+    Main -->|uses| Output
+    Input -->|creates| Order
+    Exchange -->|validates and processes| Order
+    Exchange -->|manages| OrderBook
+    Exchange -->|creates| ExecReport
+    OrderBook -->|matches through| OrderBookSide
+    OrderBookSide -->|stores| Order
+    OrderBook -->|produces| FilledOrder
+    ExecReport -->|reports fills for| FilledOrder
+    Output -->|writes| ExecReport
+    Output -->|displays| OrderBook
+```
 
 * **Input**: `orders.csv`
-* **Processing**: Exchange Engine (Order Book + Matching Engine)
-* **Output**: `execution_rep.csv`
+* **Processing**: Exchange engine (Order Book + Matching engine)
+* **Output**: execution report CSV and order-book display
+
+### Project Structure
+
+```text
+include/
+  core/       Order, execution report, exchange system, and order book interfaces
+  input/      CSV input interface
+  output/     CSV report and order-book output interfaces
+src/
+  core/       Core exchange implementation
+  input/      CSV input implementation
+  output/     CSV report and order-book output implementation
+tests/
+  unit_tests/
+  integration_test/
+```
 
 ---
 
@@ -30,8 +79,6 @@ The system reads buy and sell orders from a CSV file, processes them using an **
 ### ✅ Order Validation
 
 Each order is validated before processing. An order is **rejected** if any of the following conditions fail:
-
-* Missing required fields
 
 * Invalid **Instrument**
   → Allowed: `Rose, Lavender, Lotus, Tulip, Orchid`
@@ -46,7 +93,7 @@ Each order is validated before processing. An order is **rejected** if any of th
 
   * Must be a **multiple of 10**
   * Minimum = **10**
-  * Maximum = **1000**
+  * Must be less than **1000** (maximum valid quantity: **990**)
 
 ---
 
@@ -67,7 +114,7 @@ Orders are prioritized based on:
 
 ---
 
-### 🔄 Order Matching Engine
+### 🔄 Order Matching engine
 
 The system matches incoming orders against existing orders in the order book.
 
@@ -123,7 +170,7 @@ Each processed order generates one or more execution reports with:
 * Side
 * Price
 * Quantity
-* Status (0,1,2,3)
+* Execution status (`New`, `Rejected`, `Fill`, or `Pfill`)
 * Reason (if rejected)
 * Transaction Timestamp
 
@@ -131,15 +178,26 @@ Each processed order generates one or more execution reports with:
 
 ### 📁 CSV Input / Output
 
-* Reads orders from: `orders.csv`
-* Writes results to: `execution_rep.csv`
+The input CSV has a header row followed by rows containing these columns:
+
+```text
+ClientOrderId,Instrument,Side,Quantity,Price
+```
+
+`Side` is `1` for buy and `2` for sell. Rows with fewer than five comma-separated columns are skipped.
+
+The program writes `../data/output/<input-name>_exec_report.csv`, relative to its working directory. The report columns are:
+
+```text
+Order ID,Client Order ID,Instrument,Side,Exec Status,Quantity,Price,Reason,Transaction Time
+```
 
 ---
 
 ## 🔁 System Flow
 
 ```
-Read orders.csv
+Read input CSV
       ↓
 Validate Order
       ↓
@@ -153,7 +211,7 @@ Update Order Book
       ↓
 Generate Execution Report(s)
       ↓
-Write execution_rep.csv
+Write *_exec_report.csv
 ```
 
 ---
@@ -188,21 +246,25 @@ Write execution_rep.csv
 ### Running the Program
 
 
-After building, an executable (e.g., `LSEG_Flower_Exchange.exe` on Windows) will be created in the `build` directory.
+After building, the executable will be created in the build directory (the exact location may vary by CMake generator).
 
-To run the program, provide the path to your input CSV file as an argument:
+Run the program from the build directory and provide the input CSV path.
 
-```sh
-./LSEG_Flower_Exchange.exe <input_csv_file>
+On Windows:
+
+```powershell
+cd build
+.\LSEG_Flower_Exchange.exe ..\data\input\order1.csv
 ```
 
-**Example:**
+On Linux or macOS:
 
 ```sh
-./LSEG_Flower_Exchange.exe ../data/input/order1.csv
+cd build
+./LSEG_Flower_Exchange ../data/input/order1.csv
 ```
 
-The program will automatically save the output execution report to the `../data/output/` directory, using the input file's name with the suffix `_exec_report.csv`.
+The output location is fixed relative to the working directory. The program uses the input file's base name and the suffix `_exec_report.csv`.
 
 For example, if your input is `order1.csv`, the output will be:
 
