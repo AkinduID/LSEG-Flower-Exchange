@@ -45,7 +45,6 @@ set(SRC_FILES
         src/engine/order_book.cpp
         src/engine/validate_order.cpp
         src/engine/exchange_system.cpp
-        src/util/utils.cpp
         src/io/io_handler.cpp
 )
 

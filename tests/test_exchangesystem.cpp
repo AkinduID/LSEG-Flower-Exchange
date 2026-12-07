@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
 #include "engine/exchange_system.h"
-#include "util/utils.h"
+#include "engine/validate_order.h"
 
 namespace {
 InputOrder makeInputOrder(const std::string& clientOrderId,
