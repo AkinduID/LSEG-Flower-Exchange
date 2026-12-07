@@ -33,8 +33,8 @@ TEST(ExchangeSystemTest, ProcessValidAndInvalidOrders) {
     EXPECT_GE(es.reports().size(), 2);
     bool foundReject = false, foundNew = false;
     for (const auto& r : es.reports()) {
-        if (r.status == OrderStatus::Rejected) foundReject = true;
-        if (r.status == OrderStatus::New) foundNew = true;
+        if (r.status() == OrderStatus::Rejected) foundReject = true;
+        if (r.status() == OrderStatus::New) foundNew = true;
     }
     EXPECT_TRUE(foundReject);
     EXPECT_TRUE(foundNew);
@@ -54,7 +54,7 @@ TEST(ExchangeSystemTest, ValidatesOrderSizeBoundsAndIncrement) {
 
     std::map<std::string, OrderStatus> statusByClientOrderId;
     for (const auto& report : es.reports()) {
-        statusByClientOrderId[report.client_order_id] = report.status;
+        statusByClientOrderId[report.clientOrderId()] = report.status();
     }
 
     EXPECT_EQ(statusByClientOrderId["min-valid"], OrderStatus::New);

@@ -47,16 +47,16 @@ void io::writeReportsToFile(const std::string& filePath,
 	file << 
 	"Order ID,Client Order ID,Instrument,Side,Exec Status,Quantity,Price,Reason,Transaction Time\n";
 	
-	for (const auto& r : reports) {
-		file << r.order_id << ","
-			 << r.client_order_id << ","
-			 << r.instrument << ","
-			 << r.side  << ","
-			 << ExecutionReport::getStatusText(r.status) << ","
-			 << r.quantity << ","
-			 << std::fixed << std::setprecision(2) << r.price << ","
-			 << r.reason << ","
-			 << r.timestamp << "\n";
+	for (const auto& report : reports) {
+		file << report.orderId() << ","
+			 << report.clientOrderId() << ","
+			 << report.instrument() << ","
+			 << report.side()  << ","
+			 << ExecutionReport::getStatusText(report.status()) << ","
+			 << report.quantity() << ","
+			 << std::fixed << std::setprecision(2) << report.price() << ","
+			 << report.reason() << ","
+			 << report.timestamp() << "\n";
 	}
 	file.close();
 }

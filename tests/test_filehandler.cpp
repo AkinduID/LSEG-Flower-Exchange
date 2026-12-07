@@ -14,15 +14,8 @@ TEST(ioTest, ReadOrdersFromFile_EmptyFile) {
 }
 
 TEST(ioTest, WriteReportsToFile) {
-    ExecutionReport r;
-    r.order_id = "ord1";
-    r.client_order_id = "cl1";
-    r.instrument = "Rose";
-    r.side = 1;
-    r.status = OrderStatus::New;
-    r.quantity = 10;
-    r.price = 10.0;
-    r.timestamp = "20220101-120000";
+    Order order("ord1", "cl1", "Rose", OrderSide::Buy, 10.0, 10);
+    const ExecutionReport r = ExecutionReport::createNewReport(order, "Rose");
     std::vector<ExecutionReport> reports = { r };
     io::writeReportsToFile("test_report.csv", reports);
     std::ifstream file("test_report.csv");

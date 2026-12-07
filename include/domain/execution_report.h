@@ -18,16 +18,29 @@ enum class OrderStatus {
  * @brief Represents an execution report for an order, including status and transaction details.
  */
 class ExecutionReport {
+private:
+    std::string order_id_;         // System-generated order ID
+    std::string client_order_id_;  // Client-supplied order ID
+    std::string instrument_;       // Instrument/flower type
+    int side_;                     // Order side (Buy/Sell)
+    double price_;                 // Execution price
+    int quantity_;                 // Executed quantity
+    OrderStatus status_;           // Order status
+    std::string reason_;           // Reason for rejection or status
+    std::string timestamp_;        // Transaction time
+
+    ExecutionReport() = default;
+
 public:
-    std::string order_id;          // System-generated order ID
-    std::string client_order_id;   // Client-supplied order ID
-    std::string instrument;        // Instrument/flower type
-    int side;                      // Order side (Buy/Sell)
-    double price;                  // Execution price
-    int quantity;                  // Executed quantity
-    OrderStatus status;            // Order status (New, Rejected, Fill, Pfill)
-    std::string reason;            // Reason for rejection or status
-    std::string timestamp;         // Transaction time
+    const std::string& orderId() const { return order_id_; }
+    const std::string& clientOrderId() const { return client_order_id_; }
+    const std::string& instrument() const { return instrument_; }
+    int side() const { return side_; }
+    double price() const { return price_; }
+    int quantity() const { return quantity_; }
+    OrderStatus status() const { return status_; }
+    const std::string& reason() const { return reason_; }
+    const std::string& timestamp() const { return timestamp_; }
 
     /** Create a fill report for a resting order. */
     static ExecutionReport createFillReport(const Order& restingOrder, 
