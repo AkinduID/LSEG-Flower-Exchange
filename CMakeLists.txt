@@ -22,7 +22,6 @@ set(HEADER_FILES
         include/engine/order_book_side.h
         include/engine/validate_order.h
         include/io/io_handler.h
-        include/util/utils.h
 )
 
 # Main executable
@@ -34,7 +33,6 @@ add_executable(LSEG_Flower_Exchange
         src/engine/order_book.cpp
         src/engine/validate_order.cpp
         src/engine/exchange_system.cpp
-        src/util/utils.cpp
         src/io/io_handler.cpp
 )
 
