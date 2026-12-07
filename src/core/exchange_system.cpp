@@ -7,17 +7,6 @@
 #include <string>
 #include <vector>
 
-namespace {
-const std::array<std::string, 5> VALID_INSTRUMENTS = {{
-    "Rose", "Lavender", "Lotus", "Tulip", "Orchid"
-}};
-
-constexpr int MIN_ORDER_SIZE = 10;
-constexpr int MAX_ORDER_SIZE_EXCLUSIVE = 1000;
-constexpr int ORDER_SIZE_INCREMENT = 10;
-constexpr double MIN_VALID_ORDER_PRICE = 0.0;
-}
-
 void ExchangeSystem::processOrders(const std::vector<InputOrder>& inputOrders) {
     for (const auto& inputOrder : inputOrders) {
         Order order = Order::InputToOrder(inputOrder, generateOrderId());
@@ -47,11 +36,11 @@ std::string ExchangeSystem::generateOrderId() {
 
 std::string ExchangeSystem::validateOrder(const Order& order) {
     const auto validInstrument = std::find(
-        VALID_INSTRUMENTS.begin(),
-        VALID_INSTRUMENTS.end(),
+        exchange_rules::VALID_INSTRUMENTS.begin(),
+        exchange_rules::VALID_INSTRUMENTS.end(),
         order.instrument()
     );
-    if (validInstrument == VALID_INSTRUMENTS.end()) {
+    if (validInstrument == exchange_rules::VALID_INSTRUMENTS.end()) {
         return "Invalid Instrument";
     }
 
@@ -59,14 +48,14 @@ std::string ExchangeSystem::validateOrder(const Order& order) {
         return "Invalid Side";
     }
 
-    if (order.remaining() < MIN_ORDER_SIZE ||
-        order.remaining() >= MAX_ORDER_SIZE_EXCLUSIVE ||
-        order.remaining() % ORDER_SIZE_INCREMENT != 0
+    if (order.remaining() < exchange_rules::MIN_ORDER_SIZE ||
+        order.remaining() >= exchange_rules::MAX_ORDER_SIZE_EXCLUSIVE ||
+        order.remaining() % exchange_rules::ORDER_SIZE_INCREMENT != 0
     ) {
         return "Invalid Size";
     }
 
-    if (order.price() <= MIN_VALID_ORDER_PRICE) {
+    if (order.price() <= exchange_rules::MIN_VALID_ORDER_PRICE) {
         return "Invalid Price";
     }
 

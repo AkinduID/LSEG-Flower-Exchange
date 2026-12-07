@@ -3,10 +3,25 @@
 #include <map>
 #include <string>
 #include <vector>
+#include <array>
+#include <string_view>
 
 #include "core/execution_report.h"
 #include "order_book.h"
 #include "core/order.h"
+
+namespace exchange_rules {
+
+inline constexpr std::array<std::string_view, 5> VALID_INSTRUMENTS = {{
+    "Rose", "Lavender", "Lotus", "Tulip", "Orchid"
+}};
+
+inline constexpr int    MIN_ORDER_SIZE            = 10;
+inline constexpr int    MAX_ORDER_SIZE_EXCLUSIVE  = 1000;
+inline constexpr int    ORDER_SIZE_INCREMENT      = 10;
+inline constexpr double MIN_VALID_ORDER_PRICE     = 0.0;
+
+}
 
 /**
  * @class ExchangeSystem
