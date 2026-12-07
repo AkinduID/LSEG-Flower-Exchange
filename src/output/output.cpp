@@ -1,45 +1,12 @@
-#include "domain/execution_report.h"
-#include "io/io_handler.h"
-#include "domain/order.h"
-#include "engine/order_book.h"
-#include "engine/order_book_side.h"
+#include "output/output.h"
+
 #include <fstream>
-#include <sstream>
-#include <vector>
 #include <list>
 #include <iomanip>
 #include <iostream>
+#include <vector>
 
-std::vector<InputOrder> io::readOrdersFromFile(const std::string& filePath) {
-	std::vector<InputOrder> orders;
-	std::ifstream file(filePath);
-	if (!file.is_open()) {
-		return orders;
-	}
-	std::string line;
-	getline(file, line); // skip header
-	while (getline(file, line)) {
-		std::stringstream ss(line);
-		std::string segment;
-		std::vector<std::string> row;
-		while (getline(ss, segment, ',')) {
-			row.push_back(segment);
-		}
-		if (row.size() >= 5) {
-			InputOrder inputOrder;
-			inputOrder.client_order_id = row[0];
-			inputOrder.instrument = row[1];
-			inputOrder.side = std::stoi(row[2]);
-			inputOrder.quantity = std::stoi(row[3]);
-			inputOrder.price = std::stod(row[4]);
-			orders.push_back(inputOrder);
-		}
-	}
-	file.close();
-	return orders;
-}
-
-void io::writeReportsToFile(const std::string& filePath, 
+void output::writeReportsToFile(const std::string& filePath, 
 	const std::vector<ExecReport>& reports) {
 
 	std::ofstream file(filePath);
@@ -60,7 +27,7 @@ void io::writeReportsToFile(const std::string& filePath,
 	file.close();
 }
 
-void io::printOrderBook(const OrderBook& orderBook, const std::string& instrument) {
+void output::printOrderBook(const OrderBook& orderBook, const std::string& instrument) {
 
     std::cout << "\n=============================\n";
     std::cout << "OrderBook : " << instrument << "\n";

@@ -1,16 +1,14 @@
 #include <iostream>
 #include <chrono>
 #include "engine/exchange_system.h"
-#include "io/io_handler.h"
-
-using namespace std;
-using namespace std::chrono;
+#include "input/input.h"
+#include "output/output.h"
 
 int main(int argc, char* argv[]) {
 
-    cout << "Flower Exchange System Started" << endl;
+    std::cout << "Flower Exchange System Started" << std::endl;
     if (argc < 2) {
-        cerr << "Usage: " << argv[0] << " <input_csv_file> [output_csv_file]" << endl;
+        std::cerr << "Usage: " << argv[0] << " <input_csv_file> [output_csv_file]" << std::endl;
         return 1;
     }
 
@@ -28,18 +26,18 @@ int main(int argc, char* argv[]) {
     std::string output_path = "../data/output/" + filename + "_exec_report.csv";
 
     ExchangeSystem exchange;
-    chrono::steady_clock::time_point start = chrono::steady_clock::now();
-    std::vector<InputOrder> orders = io::readOrdersFromFile(input_path);
+    std::chrono::steady_clock::time_point start = std::chrono::steady_clock::now();
+    std::vector<InputOrder> orders = input::readOrdersFromFile(input_path);
     exchange.processOrders(orders);
-    io::writeReportsToFile(output_path, exchange.reports());
-    chrono::steady_clock::time_point end = chrono::steady_clock::now();
+    output::writeReportsToFile(output_path, exchange.reports());
+    std::chrono::steady_clock::time_point end = std::chrono::steady_clock::now();
 
     for (auto it = exchange.books().begin(); it != exchange.books().end(); ++it) {
-        io::printOrderBook(it->second, it->first);
+        output::printOrderBook(it->second, it->first);
     }
 
-    auto duration = chrono::duration_cast<chrono::microseconds>(end - start);
-    cout << "\n Processing Completed in " << duration.count() << " us\n";
-    cout << "Execution report saved to: " << output_path << endl;
+    auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
+    std::cout << "\n Processing Completed in " << duration.count() << " us\n";
+    std::cout << "Execution report saved to: " << output_path << std::endl;
     return 0;
 }
