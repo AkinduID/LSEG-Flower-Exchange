@@ -22,8 +22,13 @@ int main(int argc, char* argv[]) {
     size_t dot = filename.rfind(".csv");
     if (dot != std::string::npos)
         filename = filename.substr(0, dot);
-    // Compose output path: ../data/output/<filename>_exec_report.csv
-    std::string output_path = "../data/output/" + filename + "_exec_report.csv";
+    std::string output_path;
+    if (argc >= 3) {
+        output_path = argv[2];
+    } else {
+        // Default to the existing path relative to the working directory.
+        output_path = "../data/output/" + filename + "_exec_report.csv";
+    }
 
     ExchangeSystem exchange;
     std::chrono::steady_clock::time_point start = std::chrono::steady_clock::now();
