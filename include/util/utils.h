@@ -13,13 +13,6 @@
 namespace Utils {
 
     /**
-     * @brief Get the status text for an execution status code.
-     * @param status Status code (OrderStatus enum).
-     * @return Status as a string.
-     */
-    std::string getStatusText(OrderStatus status);
-
-    /**
      * @brief Get the current timestamp as a string.
      * @return Timestamp in YYYYMMDD-HHMMSS format.
      */

@@ -8,14 +8,6 @@ enum class OrderSide {
     Sell = 2
 };
 
-/** Status of the order */
-enum class OrderStatus {
-    New = 0,
-    Rejected = 1,
-    Fill = 2,
-    Pfill = 3     // Partially filled
-};
-
 /**
  * @struct InputOrder
  * @brief Structure to track input orders.

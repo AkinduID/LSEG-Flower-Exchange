@@ -8,15 +8,7 @@
 
 namespace Utils {
 
-std::string getStatusText(OrderStatus status) {
-    switch (status) {
-        case OrderStatus::New: return "New";
-        case OrderStatus::Rejected: return "Rejected";
-        case OrderStatus::Fill: return "Fill";
-        case OrderStatus::Pfill: return "Pfill";
-        default: return "Unknown";
-    }
-}
+
     
 std::string getTimestamp() {
     auto now = std::chrono::system_clock::now();

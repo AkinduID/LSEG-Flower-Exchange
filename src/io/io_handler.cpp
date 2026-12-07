@@ -52,7 +52,7 @@ void io::writeReportsToFile(const std::string& filePath,
 			 << r.client_order_id << ","
 			 << r.instrument << ","
 			 << r.side  << ","
-			 << Utils::getStatusText((r.status)) << ","
+			 << ExecutionReport::getStatusText(r.status) << ","
 			 << r.quantity << ","
 			 << std::fixed << std::setprecision(2) << r.price << ","
 			 << r.reason << ","

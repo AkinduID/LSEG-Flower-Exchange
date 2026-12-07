@@ -90,3 +90,13 @@ ExecutionReport ExecutionReport::createRejectReport(const Order& order,
 	r.timestamp = Utils::getTimestamp();
 	return r;
 }
+
+std::string ExecutionReport::getStatusText(OrderStatus status) {
+    switch (status) {
+        case OrderStatus::New: return "New";
+        case OrderStatus::Rejected: return "Rejected";
+        case OrderStatus::Fill: return "Fill";
+        case OrderStatus::Pfill: return "Pfill";
+        default: return "Unknown";
+    }
+}

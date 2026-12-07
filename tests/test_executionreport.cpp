@@ -32,4 +32,12 @@ TEST(ExecutionReportTest, CreateRejectReport) {
     EXPECT_EQ(static_cast<int>(report.side), 3);
 }
 
+TEST(ExecutionReportTest, GetStatusText) {
+    EXPECT_EQ(ExecutionReport::getStatusText(OrderStatus::New), "New");
+    EXPECT_EQ(ExecutionReport::getStatusText(OrderStatus::Rejected), "Rejected");
+    EXPECT_EQ(ExecutionReport::getStatusText(OrderStatus::Fill), "Fill");
+    EXPECT_EQ(ExecutionReport::getStatusText(OrderStatus::Pfill), "Pfill");
+    EXPECT_EQ(ExecutionReport::getStatusText(static_cast<OrderStatus>(99)), "Unknown");
+}
+
 // Add more ExecutionReport tests here
