@@ -4,9 +4,9 @@
 #include <string>
 #include <vector>
 
-#include "domain/execution_report.h"
+#include "engine/execution_report.h"
 #include "order_book.h"
-#include "domain/order.h"
+#include "engine/order.h"
 
 /**
  * @class ExchangeSystem

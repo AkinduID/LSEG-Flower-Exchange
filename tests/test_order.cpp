@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
 #include <stdexcept>
-#include "domain/order.h"
+#include "engine/order.h"
 
 TEST(OrderTest, ParameterizedConstructor) {
     Order order("ord1", "cl1", "Rose", OrderSide::Buy, 10.5, 100);

@@ -1,8 +1,8 @@
 #include <gtest/gtest.h>
 #include "input/input.h"
 #include "output/output.h"
-#include "domain/order.h"
-#include "domain/execution_report.h"
+#include "engine/order.h"
+#include "engine/execution_report.h"
 #include <fstream>
 
 TEST(InputTest, ReadOrdersFromFile_EmptyFile) {

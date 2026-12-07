@@ -15,8 +15,8 @@ FetchContent_MakeAvailable(googletest)
 enable_testing()
 
 set(HEADER_FILES
-        include/domain/order.h
-        include/domain/execution_report.h
+        include/engine/order.h
+        include/engine/execution_report.h
         include/engine/exchange_system.h
         include/engine/order_book.h
         include/engine/order_book_side.h
@@ -28,8 +28,8 @@ set(HEADER_FILES
 add_executable(LSEG_Flower_Exchange
         ${HEADER_FILES}
         src/main.cpp
-        src/domain/order.cpp
-        src/domain/execution_report.cpp
+        src/engine/order.cpp
+        src/engine/execution_report.cpp
         src/engine/order_book.cpp
         src/engine/exchange_system.cpp
         src/input/input.cpp
@@ -40,8 +40,8 @@ target_include_directories(LSEG_Flower_Exchange PRIVATE include)
 
 # Shared source files for tests
 set(SRC_FILES
-        src/domain/order.cpp
-        src/domain/execution_report.cpp
+        src/engine/order.cpp
+        src/engine/execution_report.cpp
         src/engine/order_book.cpp
         src/engine/exchange_system.cpp
         src/input/input.cpp
