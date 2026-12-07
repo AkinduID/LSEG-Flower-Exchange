@@ -18,7 +18,7 @@ TEST(ExecReportTest, CreateRejectReport) {
     InputOrder inputOrder;
     inputOrder.client_order_id = "cl1";
     inputOrder.instrument = "Rose";
-    inputOrder.side = 3; // Invalid side for test
+    inputOrder.side = 3;
     inputOrder.quantity = 100;
     inputOrder.price = 10.5;
     auto report = ExecReport::createRejectReport(order, inputOrder, "Rose", "Invalid");
@@ -34,5 +34,3 @@ TEST(ExecReportTest, GetStatusText) {
     EXPECT_EQ(ExecReport::getStatusText(OrderStatus::Pfill), "Pfill");
     EXPECT_EQ(ExecReport::getStatusText(static_cast<OrderStatus>(99)), "Unknown");
 }
-
-// Add more ExecReport tests here

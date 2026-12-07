@@ -1,12 +1,7 @@
 #include <gtest/gtest.h>
 #include "core/order_book.h"
 
-TEST(OrderBookTest, DefaultConstructor) {
-    OrderBook ob;
-    // Add checks for default state
-}
-
-TEST(OrderBookTest, insertOrderAndMatch) {
+TEST(OrderBookTest, InsertOrderAndMatch) {
     OrderBook ob;
     Order buyOrder("b1", "buy-client", "Rose", OrderSide::Buy, 100, 50);
     EXPECT_TRUE(ob.processOrder(buyOrder).empty());
@@ -20,7 +15,7 @@ TEST(OrderBookTest, insertOrderAndMatch) {
     EXPECT_EQ(fills.front().quantity, 50);
 }
 
-TEST(OrderBookTest, TemplateOrdersSidesByBestPriceAndPreservesTimePriority) {
+TEST(OrderBookTest, OrdersByBestPriceAndPreservesTimePriority) {
     OrderBook ob;
     Order lowerBuy("b1", "buy-client-1", "Rose", OrderSide::Buy, 90, 10);
     Order higherBuy("b2", "buy-client-2", "Rose", OrderSide::Buy, 91, 10);

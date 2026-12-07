@@ -1,4 +1,8 @@
 #include <gtest/gtest.h>
+#include <map>
+#include <string>
+#include <vector>
+
 #include "core/exchange_system.h"
 
 namespace {
@@ -17,37 +21,34 @@ InputOrder makeInputOrder(const std::string& clientOrderId,
 }
 }
 
-TEST(ExchangeSystemTest, DefaultConstructor) {
-    ExchangeSystem es;
-    // Add checks for default state
-}
-
 TEST(ExchangeSystemTest, GenerateOrderIdUnique) {
-    ExchangeSystem es;
-    const std::string firstId = es.generateOrderId();
-    const std::string secondId = es.generateOrderId();
+    ExchangeSystem exchange;
+    const std::string firstId = exchange.generateOrderId();
+    const std::string secondId = exchange.generateOrderId();
     EXPECT_NE(firstId, secondId);
 }
 
 TEST(ExchangeSystemTest, ProcessValidAndInvalidOrders) {
-    ExchangeSystem es;
-    InputOrder validOrder = makeInputOrder("cl1", "Rose", 2, 10.5, 100);
-    InputOrder invalidOrder = makeInputOrder("cl2", "Invalid", 2, 10.5, 100);
-    std::vector<InputOrder> orders = {validOrder, invalidOrder};
-    es.processOrders(orders);
-    // Should have at least one report for valid and one for invalid
-    EXPECT_GE(es.reports().size(), 2);
-    bool foundReject = false, foundNew = false;
-    for (const auto& r : es.reports()) {
-        if (r.status() == OrderStatus::Rejected) foundReject = true;
-        if (r.status() == OrderStatus::New) foundNew = true;
+    ExchangeSystem exchange;
+    const InputOrder validOrder = makeInputOrder("cl1", "Rose", 2, 10.5, 100);
+    const InputOrder invalidOrder = makeInputOrder("cl2", "Invalid", 2, 10.5, 100);
+    const std::vector<InputOrder> orders = {validOrder, invalidOrder};
+
+    exchange.processOrders(orders);
+
+    ASSERT_GE(exchange.reports().size(), 2);
+    bool foundReject = false;
+    bool foundNew = false;
+    for (const auto& report : exchange.reports()) {
+        foundReject = foundReject || report.status() == OrderStatus::Rejected;
+        foundNew = foundNew || report.status() == OrderStatus::New;
     }
     EXPECT_TRUE(foundReject);
     EXPECT_TRUE(foundNew);
 }
 
 TEST(ExchangeSystemTest, ValidatesOrderSizeBoundsAndIncrement) {
-    ExchangeSystem es;
+    ExchangeSystem exchange;
     const std::vector<InputOrder> orders = {
         makeInputOrder("min-valid", "Rose", 1, 10.0, 10),
         makeInputOrder("below-min", "Rose", 1, 10.0, 9),
@@ -56,10 +57,10 @@ TEST(ExchangeSystemTest, ValidatesOrderSizeBoundsAndIncrement) {
         makeInputOrder("wrong-increment", "Rose", 1, 10.0, 15)
     };
 
-    es.processOrders(orders);
+    exchange.processOrders(orders);
 
     std::map<std::string, OrderStatus> statusByClientOrderId;
-    for (const auto& report : es.reports()) {
+    for (const auto& report : exchange.reports()) {
         statusByClientOrderId[report.clientOrderId()] = report.status();
     }
 
@@ -71,9 +72,9 @@ TEST(ExchangeSystemTest, ValidatesOrderSizeBoundsAndIncrement) {
 }
 
 TEST(ExchangeSystemTest, ValidateOrderReturnsReasonOrEmptyString) {
+    ExchangeSystem exchange;
     const Order validOrder("o1", "c1", "Rose", OrderSide::Buy, 10.0, 10);
     const Order invalidOrder("o2", "c2", "Invalid", OrderSide::Buy, 10.0, 10);
-    ExchangeSystem exchange;
 
     EXPECT_TRUE(exchange.validateOrder(validOrder).empty());
     EXPECT_EQ(exchange.validateOrder(invalidOrder), "Invalid Instrument");
