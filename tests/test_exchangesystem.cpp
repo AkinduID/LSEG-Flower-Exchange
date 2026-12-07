@@ -1,6 +1,5 @@
 #include <gtest/gtest.h>
 #include "engine/exchange_system.h"
-#include "engine/validate_order.h"
 
 namespace {
 InputOrder makeInputOrder(const std::string& clientOrderId,
@@ -74,7 +73,8 @@ TEST(ExchangeSystemTest, ValidatesOrderSizeBoundsAndIncrement) {
 TEST(ExchangeSystemTest, ValidateOrderReturnsReasonOrEmptyString) {
     const Order validOrder("o1", "c1", "Rose", OrderSide::Buy, 10.0, 10);
     const Order invalidOrder("o2", "c2", "Invalid", OrderSide::Buy, 10.0, 10);
+    ExchangeSystem exchange;
 
-    EXPECT_TRUE(validateOrder(validOrder).empty());
-    EXPECT_EQ(validateOrder(invalidOrder), "Invalid Instrument");
+    EXPECT_TRUE(exchange.validateOrder(validOrder).empty());
+    EXPECT_EQ(exchange.validateOrder(invalidOrder), "Invalid Instrument");
 }

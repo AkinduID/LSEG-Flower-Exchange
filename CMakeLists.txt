@@ -20,7 +20,6 @@ set(HEADER_FILES
         include/engine/exchange_system.h
         include/engine/order_book.h
         include/engine/order_book_side.h
-        include/engine/validate_order.h
         include/input/input.h
         include/output/output.h
 )
@@ -32,7 +31,6 @@ add_executable(LSEG_Flower_Exchange
         src/domain/order.cpp
         src/domain/execution_report.cpp
         src/engine/order_book.cpp
-        src/engine/validate_order.cpp
         src/engine/exchange_system.cpp
         src/input/input.cpp
         src/output/output.cpp
@@ -45,7 +43,6 @@ set(SRC_FILES
         src/domain/order.cpp
         src/domain/execution_report.cpp
         src/engine/order_book.cpp
-        src/engine/validate_order.cpp
         src/engine/exchange_system.cpp
         src/input/input.cpp
         src/output/output.cpp

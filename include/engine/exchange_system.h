@@ -30,4 +30,7 @@ public:
 
     /** Generate a unique order ID. */
     std::string generateOrderId();
+
+    /** Validate an order's fields. return an empty string if valid, otherwise the validation failure reason. */
+    std::string validateOrder(const Order& order);
 };
