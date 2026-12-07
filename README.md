@@ -256,17 +256,17 @@ On Windows:
 
 ```powershell
 cd build
-.\LSEG_Flower_Exchange.exe ..\data\input\sample_input.csv
+.\Release\LSEG_Flower_Exchange.exe ..\data\input\sample_input.csv ..\data\output\sample_input_exec_report.csv
 ```
 
 On Linux or macOS:
 
 ```sh
 cd build
-./LSEG_Flower_Exchange ../data/input/sample_input.csv
+./LSEG_Flower_Exchange ../data/input/sample_input.csv ../data/output/sample_input_exec_report.csv
 ```
 
-The output location is fixed relative to the working directory. The program uses the input file's base name and the suffix `_exec_report.csv`.
+When no output path is supplied, the program uses the input file's base name and the suffix `_exec_report.csv`.
 
 For example, if your input is `sample_input.csv`, the output will be:
 
