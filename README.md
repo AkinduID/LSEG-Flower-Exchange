@@ -192,6 +192,8 @@ The program writes `../data/output/<input-name>_exec_report.csv`, relative to it
 Order ID,Client Order ID,Instrument,Side,Exec Status,Quantity,Price,Reason,Transaction Time
 ```
 
+`data/input/sample_input.csv` and `data/output/sample_output.csv` are the tracked CSV examples. Other data files are kept locally and ignored by Git.
+
 ---
 
 ## 🔁 System Flow
@@ -254,22 +256,22 @@ On Windows:
 
 ```powershell
 cd build
-.\LSEG_Flower_Exchange.exe ..\data\input\order1.csv
+.\LSEG_Flower_Exchange.exe ..\data\input\sample_input.csv
 ```
 
 On Linux or macOS:
 
 ```sh
 cd build
-./LSEG_Flower_Exchange ../data/input/order1.csv
+./LSEG_Flower_Exchange ../data/input/sample_input.csv
 ```
 
 The output location is fixed relative to the working directory. The program uses the input file's base name and the suffix `_exec_report.csv`.
 
-For example, if your input is `order1.csv`, the output will be:
+For example, if your input is `sample_input.csv`, the output will be:
 
 ```
-../data/output/order1_exec_report.csv
+../data/output/sample_input_exec_report.csv
 ```
 
 ---
