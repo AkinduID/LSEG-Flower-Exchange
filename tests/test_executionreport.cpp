@@ -1,9 +1,9 @@
 #include <gtest/gtest.h>
 #include "domain/execution_report.h"
 
-TEST(ExecutionReportTest, CreateNewReport) {
+TEST(ExecReportTest, CreateNewReport) {
     Order order("ord1", "cl1", "Rose", OrderSide::Buy, 10.5, 100);
-    auto report = ExecutionReport::createNewReport(order, "Rose");
+    auto report = ExecReport::createNewReport(order, "Rose");
     EXPECT_EQ(report.orderId(), "ord1");
     EXPECT_EQ(report.clientOrderId(), "cl1");
     EXPECT_EQ(report.instrument(), "Rose");
@@ -13,7 +13,7 @@ TEST(ExecutionReportTest, CreateNewReport) {
     EXPECT_EQ(report.status(), OrderStatus::New);
 }
 
-TEST(ExecutionReportTest, CreateRejectReport) {
+TEST(ExecReportTest, CreateRejectReport) {
     Order order("ord1", "cl1", "Rose", OrderSide::Buy, 10.5, 100);
     InputOrder inputOrder;
     inputOrder.client_order_id = "cl1";
@@ -21,18 +21,18 @@ TEST(ExecutionReportTest, CreateRejectReport) {
     inputOrder.side = 3; // Invalid side for test
     inputOrder.quantity = 100;
     inputOrder.price = 10.5;
-    auto report = ExecutionReport::createRejectReport(order, inputOrder, "Rose", "Invalid");
+    auto report = ExecReport::createRejectReport(order, inputOrder, "Rose", "Invalid");
     EXPECT_EQ(report.status(), OrderStatus::Rejected);
     EXPECT_EQ(report.reason(), "Invalid");
     EXPECT_EQ(report.side(), 3);
 }
 
-TEST(ExecutionReportTest, GetStatusText) {
-    EXPECT_EQ(ExecutionReport::getStatusText(OrderStatus::New), "New");
-    EXPECT_EQ(ExecutionReport::getStatusText(OrderStatus::Rejected), "Rejected");
-    EXPECT_EQ(ExecutionReport::getStatusText(OrderStatus::Fill), "Fill");
-    EXPECT_EQ(ExecutionReport::getStatusText(OrderStatus::Pfill), "Pfill");
-    EXPECT_EQ(ExecutionReport::getStatusText(static_cast<OrderStatus>(99)), "Unknown");
+TEST(ExecReportTest, GetStatusText) {
+    EXPECT_EQ(ExecReport::getStatusText(OrderStatus::New), "New");
+    EXPECT_EQ(ExecReport::getStatusText(OrderStatus::Rejected), "Rejected");
+    EXPECT_EQ(ExecReport::getStatusText(OrderStatus::Fill), "Fill");
+    EXPECT_EQ(ExecReport::getStatusText(OrderStatus::Pfill), "Pfill");
+    EXPECT_EQ(ExecReport::getStatusText(static_cast<OrderStatus>(99)), "Unknown");
 }
 
-// Add more ExecutionReport tests here
+// Add more ExecReport tests here

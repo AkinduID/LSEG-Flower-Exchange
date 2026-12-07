@@ -17,7 +17,7 @@ void ExchangeSystem::processOrders(const std::vector<InputOrder>& inputOrders) {
         Order order = Order::InputToOrder(inputOrder, generateOrderId());
         const std::string reason = validateOrder(order);
         if (!reason.empty()) {
-            ExecutionReport r = ExecutionReport::createRejectReport(order, inputOrder, order.instrument(), reason);
+            ExecReport r = ExecReport::createRejectReport(order, inputOrder, order.instrument(), reason);
             reports_.push_back(r);
             continue;
         }
@@ -25,11 +25,11 @@ void ExchangeSystem::processOrders(const std::vector<InputOrder>& inputOrders) {
         const std::vector<FilledOrder> filledOrders =
             order_books_[order.instrument()].processOrder(order);
         for (const auto& filled : filledOrders) {
-            reports_.push_back(ExecutionReport::createFillReport(filled, order.instrument(), filled.side, filled.price, filled.quantity));
-            reports_.push_back(ExecutionReport::createAggressorReport(order, order.instrument(), filled.price, filled.quantity, order.isFilled() ? OrderStatus::Fill : OrderStatus::Pfill));
+            reports_.push_back(ExecReport::createFillReport(filled, order.instrument(), filled.side, filled.price, filled.quantity));
+            reports_.push_back(ExecReport::createAggressorReport(order, order.instrument(), filled.price, filled.quantity, order.isFilled() ? OrderStatus::Fill : OrderStatus::Pfill));
         }
         if (order.remaining() > 0 && order.remaining() == originalQuantity) {
-            reports_.push_back(ExecutionReport::createNewReport(order, order.instrument()));
+            reports_.push_back(ExecReport::createNewReport(order, order.instrument()));
         }
     }
 }

@@ -15,8 +15,8 @@ TEST(ioTest, ReadOrdersFromFile_EmptyFile) {
 
 TEST(ioTest, WriteReportsToFile) {
     Order order("ord1", "cl1", "Rose", OrderSide::Buy, 10.0, 10);
-    const ExecutionReport r = ExecutionReport::createNewReport(order, "Rose");
-    std::vector<ExecutionReport> reports = { r };
+    const ExecReport r = ExecReport::createNewReport(order, "Rose");
+    std::vector<ExecReport> reports = { r };
     io::writeReportsToFile("test_report.csv", reports);
     std::ifstream file("test_report.csv");
     std::string line;

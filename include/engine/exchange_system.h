@@ -15,7 +15,7 @@
 class ExchangeSystem {
 private:
     std::map<std::string, OrderBook> order_books_; // Map of instrument to order book
-    std::vector<ExecutionReport> reports_;   // All execution reports
+    std::vector<ExecReport> reports_;   // All execution reports
 
 public:
 
@@ -23,7 +23,7 @@ public:
     void processOrders(const std::vector<InputOrder>& inputOrders);
 
     /** Get the execution reports generated during order processing. */
-    const std::vector<ExecutionReport>& reports() const { return reports_; }
+    const std::vector<ExecReport>& reports() const { return reports_; }
 
     /** Get the current state of all order books. */
     const std::map<std::string, OrderBook>& books() const { return order_books_; }

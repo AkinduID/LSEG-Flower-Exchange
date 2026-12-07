@@ -10,10 +10,10 @@
 #include <string>
 
 
-ExecutionReport ExecutionReport::createFillReport(const FilledOrder& filledOrder, 
+ExecReport ExecReport::createFillReport(const FilledOrder& filledOrder,
 	const std::string& instrument, OrderSide side, double price, int quantity) {
 		
-	ExecutionReport report;
+	ExecReport report;
 	report.order_id_ = filledOrder.order_id;
 	report.client_order_id_ = filledOrder.client_order_id;
 	report.instrument_ = instrument;
@@ -22,15 +22,15 @@ ExecutionReport ExecutionReport::createFillReport(const FilledOrder& filledOrder
 	report.quantity_ = quantity;
 	report.status_ = OrderStatus::Fill;
 	report.reason_ = "";
-	report.timestamp_ = ExecutionReport::getTimestamp();
+	report.timestamp_ = ExecReport::generateTimestamp();
 	return report;
 }
 
 
-ExecutionReport ExecutionReport::createFillReport(const Order& restingOrder, 
+ExecReport ExecReport::createFillReport(const Order& restingOrder,
 	const std::string& instrument, OrderSide side, double price, int quantity) {
 
-	ExecutionReport report;
+	ExecReport report;
 	report.order_id_ = restingOrder.orderId();
 	report.client_order_id_ = restingOrder.clientOrderId();
 	report.instrument_ = instrument;
@@ -39,15 +39,15 @@ ExecutionReport ExecutionReport::createFillReport(const Order& restingOrder,
 	report.quantity_ = quantity;
 	report.status_ = OrderStatus::Fill;
 	report.reason_ = "";
-	report.timestamp_ = ExecutionReport::getTimestamp();
+	report.timestamp_ = ExecReport::generateTimestamp();
 	return report;
 }
 
 
-ExecutionReport ExecutionReport::createAggressorReport(const Order& incomingOrder, 
+ExecReport ExecReport::createAggressorReport(const Order& incomingOrder,
 	const std::string& instrument, double price, int quantity, OrderStatus status) {
 
-	ExecutionReport report;
+	ExecReport report;
 	report.order_id_ = incomingOrder.orderId();
 	report.client_order_id_ = incomingOrder.clientOrderId();
 	report.instrument_ = instrument;
@@ -56,15 +56,15 @@ ExecutionReport ExecutionReport::createAggressorReport(const Order& incomingOrde
 	report.quantity_ = quantity;
 	report.status_ = status;
 	report.reason_ = "";
-	report.timestamp_ = ExecutionReport::getTimestamp();
+	report.timestamp_ = ExecReport::generateTimestamp();
 	return report;
 }
 
 
-ExecutionReport ExecutionReport::createNewReport(const Order& order, 
+ExecReport ExecReport::createNewReport(const Order& order,
 	const std::string& instrument) {
 
-	ExecutionReport report;
+	ExecReport report;
 	report.order_id_ = order.orderId();
 	report.client_order_id_ = order.clientOrderId();
 	report.instrument_ = instrument;
@@ -73,15 +73,15 @@ ExecutionReport ExecutionReport::createNewReport(const Order& order,
 	report.quantity_ = order.remaining();
 	report.status_ = OrderStatus::New;
 	report.reason_ = "";
-	report.timestamp_ = ExecutionReport::getTimestamp();
+	report.timestamp_ = ExecReport::generateTimestamp();
 	return report;
 }
 
 
-ExecutionReport ExecutionReport::createRejectReport(const Order& order, 
+ExecReport ExecReport::createRejectReport(const Order& order,
 	const InputOrder& inputOrder, const std::string& instrument, const std::string& reason) {
 
-	ExecutionReport report;
+	ExecReport report;
 	report.order_id_ = order.orderId();
 	report.client_order_id_ = order.clientOrderId();
 	report.instrument_ = instrument;
@@ -90,11 +90,11 @@ ExecutionReport ExecutionReport::createRejectReport(const Order& order,
 	report.quantity_ = order.remaining();
 	report.status_ = OrderStatus::Rejected;
 	report.reason_ = reason;
-	report.timestamp_ = ExecutionReport::getTimestamp();
+	report.timestamp_ = ExecReport::generateTimestamp();
 	return report;
 }
 
-std::string ExecutionReport::getStatusText(OrderStatus status) {
+std::string ExecReport::getStatusText(OrderStatus status) {
     switch (status) {
         case OrderStatus::New: return "New";
         case OrderStatus::Rejected: return "Rejected";
@@ -104,7 +104,7 @@ std::string ExecutionReport::getStatusText(OrderStatus status) {
     }
 }
 
-std::string ExecutionReport::getTimestamp() {
+std::string ExecReport::generateTimestamp() {
     auto now = std::chrono::system_clock::now();
     auto time = std::chrono::system_clock::to_time_t(now);
     tm* tm_ptr = std::localtime(&time);

@@ -1,6 +1,5 @@
 #include "domain/execution_report.h"
 #include "io/io_handler.h"
-#include "util/utils.h"
 #include "domain/order.h"
 #include "engine/order_book.h"
 #include "engine/order_book_side.h"
@@ -41,7 +40,7 @@ std::vector<InputOrder> io::readOrdersFromFile(const std::string& filePath) {
 }
 
 void io::writeReportsToFile(const std::string& filePath, 
-	const std::vector<ExecutionReport>& reports) {
+	const std::vector<ExecReport>& reports) {
 
 	std::ofstream file(filePath);
 	file << 
@@ -52,7 +51,7 @@ void io::writeReportsToFile(const std::string& filePath,
 			 << report.clientOrderId() << ","
 			 << report.instrument() << ","
 			 << report.side()  << ","
-			 << ExecutionReport::getStatusText(report.status()) << ","
+			 << ExecReport::getStatusText(report.status()) << ","
 			 << report.quantity() << ","
 			 << std::fixed << std::setprecision(2) << report.price() << ","
 			 << report.reason() << ","
