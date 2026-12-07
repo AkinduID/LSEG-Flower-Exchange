@@ -16,13 +16,13 @@ std::vector<FilledOrder> OrderBook::processOrder(Order& order) {
         buy_side_.matchOrder(order, sell_side_, recordFill);
 
         if (order.remaining() > 0) {
-            buy_side_.addOrder(order);
+            buy_side_.insertOrder(order);
         }
     } else {
         sell_side_.matchOrder(order, buy_side_, recordFill);
 
         if (order.remaining() > 0) {
-            sell_side_.addOrder(order);
+            sell_side_.insertOrder(order);
         }
     }
     return filled_orders;

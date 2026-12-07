@@ -35,10 +35,6 @@ public:
         orders_.erase(price);
     }
 
-    void addOrder(const Order& order) {
-        insertOrder(order);
-    }
-
     template <typename OppositeCompare>
     bool isMatchingOrder(const Order& order,
                          const OrderBookSide<OppositeCompare>& oppositeSide) const {

@@ -6,7 +6,7 @@ TEST(OrderBookTest, DefaultConstructor) {
     // Add checks for default state
 }
 
-TEST(OrderBookTest, AddOrderAndMatch) {
+TEST(OrderBookTest, insertOrderAndMatch) {
     OrderBook ob;
     Order buyOrder("b1", "buy-client", "Rose", OrderSide::Buy, 100, 50);
     EXPECT_TRUE(ob.processOrder(buyOrder).empty());
