@@ -49,32 +49,32 @@ set(SRC_FILES
 )
 
 # Tests
-add_executable(test_order tests/core/test_order.cpp ${HEADER_FILES} ${SRC_FILES})
+add_executable(test_order tests/unit_tests/test_order.cpp ${HEADER_FILES} ${SRC_FILES})
 target_link_libraries(test_order gtest_main)
 target_include_directories(test_order PRIVATE include)
 add_test(NAME test_order COMMAND test_order)
 
-add_executable(test_order_book tests/core/test_order_book.cpp ${HEADER_FILES} ${SRC_FILES})
+add_executable(test_order_book tests/unit_tests/test_order_book.cpp ${HEADER_FILES} ${SRC_FILES})
 target_link_libraries(test_order_book gtest_main)
 target_include_directories(test_order_book PRIVATE include)
 add_test(NAME test_order_book COMMAND test_order_book)
 
-add_executable(test_execution_report tests/core/test_execution_report.cpp ${HEADER_FILES} ${SRC_FILES})
+add_executable(test_execution_report tests/unit_tests/test_execution_report.cpp ${HEADER_FILES} ${SRC_FILES})
 target_link_libraries(test_execution_report gtest_main)
 target_include_directories(test_execution_report PRIVATE include)
 add_test(NAME test_execution_report COMMAND test_execution_report)
 
-add_executable(test_exchange_system tests/core/test_exchange_system.cpp ${HEADER_FILES} ${SRC_FILES})
+add_executable(test_exchange_system tests/unit_tests/test_exchange_system.cpp ${HEADER_FILES} ${SRC_FILES})
 target_link_libraries(test_exchange_system gtest_main)
 target_include_directories(test_exchange_system PRIVATE include)
 add_test(NAME test_exchange_system COMMAND test_exchange_system)
 
-add_executable(test_input tests/input/test_input.cpp ${HEADER_FILES} ${SRC_FILES})
+add_executable(test_input tests/unit_tests/test_input.cpp ${HEADER_FILES} ${SRC_FILES})
 target_link_libraries(test_input gtest_main)
 target_include_directories(test_input PRIVATE include)
 add_test(NAME test_input COMMAND test_input)
 
-add_executable(test_output tests/output/test_output.cpp ${HEADER_FILES} ${SRC_FILES})
+add_executable(test_output tests/unit_tests/test_output.cpp ${HEADER_FILES} ${SRC_FILES})
 target_link_libraries(test_output gtest_main)
 target_include_directories(test_output PRIVATE include)
 add_test(NAME test_output COMMAND test_output)
